@@ -84,6 +84,10 @@
                         🔊 100%
                     </button>
 
+                    <select id="englishVoiceSelect" title="اختيار صوت نطق الإنجليزية" class="max-w-[155px] truncate px-2.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-xs font-bold outline-none cursor-pointer transition latin-text">
+                        <option value="auto">🎙️ EN: تلقائي</option>
+                    </select>
+
                     <button id="quizToggleBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold hover:bg-amber-100 transition">
                         وضع الاختبار
                     </button>
@@ -557,6 +561,7 @@
             searchQuery: '',
             speechRate: 1.0,
             volumeBoost: 1.0,
+            selectedEnglishVoiceURI: safeStorage.get('botanical-en-voice') || 'auto',
             quizMode: false,
             revealedIds: new Set(),
             favoriteIds: new Set(savedFavoritesList),
@@ -691,6 +696,61 @@
                 if (onEnded) onEnded();
             };
             window.speechSynthesis.speak(utter);
+        }
+
+        // نطق الاسم الإنجليزي بالصوت المختار من القائمة
+        function speakEnglishName(englishText, cardId) {
+            if (!englishText) return;
+            if (!('speechSynthesis' in window)) {
+                showToast('المتصفح لا يدعم نطق الإنجليزية');
+                return;
+            }
+            if (state.activeAudio) {
+                state.activeAudio.pause();
+                state.activeAudio = null;
+            }
+            window.speechSynthesis.cancel();
+            const cleanText = String(englishText).replace(/\s*-\s*/g, ', ').trim();
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            utter.lang = 'en-US';
+            utter.rate = state.speechRate * 0.95;
+
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (state.selectedEnglishVoiceURI && state.selectedEnglishVoiceURI !== 'auto') {
+                const chosen = voices.find(v => v.voiceURI === state.selectedEnglishVoiceURI);
+                if (chosen) {
+                    utter.voice = chosen;
+                    utter.lang = chosen.lang || 'en-US';
+                }
+            }
+
+            if (cardId) setActiveCard(cardId);
+            utter.onend = () => setActiveCard(null);
+            utter.onerror = () => setActiveCard(null);
+            window.speechSynthesis.speak(utter);
+        }
+
+        // تعبئة قائمة الأصوات الإنجليزية المتاحة على الجهاز/المتصفح
+        function populateEnglishVoices() {
+            const selectEl = document.getElementById('englishVoiceSelect');
+            if (!selectEl || !('speechSynthesis' in window)) return;
+
+            const voices = window.speechSynthesis.getVoices() || [];
+            const enVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+
+            const optionsHtml = ['<option value="auto">🎙️ EN: صوت تلقائي</option>'];
+            enVoices.forEach((v, idx) => {
+                const cleanName = v.name
+                    .replace(/Microsoft\s+/i, '')
+                    .replace(/Google\s+/i, '')
+                    .replace(/\s+Online\s+\(Natural\)/i, '')
+                    .trim();
+                const region = v.lang.includes('GB') ? 'UK' : v.lang.includes('AU') ? 'AU' : v.lang.includes('IN') ? 'IN' : 'US';
+                const selected = v.voiceURI === state.selectedEnglishVoiceURI ? 'selected' : '';
+                optionsHtml.push(`<option value="${v.voiceURI.replace(/"/g, '&quot;')}" ${selected}>${idx + 1}. ${cleanName} (${region})</option>`);
+            });
+
+            selectEl.innerHTML = optionsHtml.join('');
         }
 
         // تشغيل المقطع الصوتي من ملف التسجيل الرئيسي إذا تم استيراده
@@ -846,7 +906,15 @@
                             <div class="flex items-start justify-between gap-2">
                                 <div>
                                     <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">${plant.arabic}</h3>
-                                    ${plant.english ? `<p class="latin-text text-xs font-semibold text-teal-700 dark:text-teal-400 mt-0.5">${plant.english}</p>` : ''}
+                                    ${plant.english ? `
+                                        <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                                            <span class="latin-text text-xs font-semibold text-teal-700 dark:text-teal-400">${plant.english}</span>
+                                            <button type="button" data-en-speak="${plant.english.replace(/"/g, '&quot;')}" data-card-id="${plant.id}" title="نطق الاسم الإنجليزي"
+                                                class="en-speak-btn px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-600 hover:text-white text-[10px] font-bold inline-flex items-center gap-1 transition">
+                                                <span>🔊</span><span>EN</span>
+                                            </button>
+                                        </div>
+                                    ` : ''}
                                 </div>
 
                                 <div class="flex items-center gap-1.5 shrink-0">
@@ -920,10 +988,18 @@
             // ربط أحداث النقر على العائلات والبطاقات
             catalogContainer.querySelectorAll('[data-speak-id]').forEach(el => {
                 el.addEventListener('click', (e) => {
-                    if (e.target.closest('.fav-btn') || e.target.closest('.reveal-btn')) return;
+                    if (e.target.closest('.fav-btn') || e.target.closest('.reveal-btn') || e.target.closest('.en-speak-btn')) return;
                     const id = el.getAttribute('data-speak-id');
                     const text = el.getAttribute('data-speak-text');
                     speakItem(id, text);
+                });
+            });
+
+            // ربط أزرار نطق الاسم الإنجليزي
+            catalogContainer.querySelectorAll('.en-speak-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    speakEnglishName(btn.getAttribute('data-en-speak'), btn.getAttribute('data-card-id'));
                 });
             });
 
@@ -1067,6 +1143,21 @@
                     volumeBoostBtn.classList.toggle('bg-emerald-600', state.volumeBoost === 3.0);
                     volumeBoostBtn.classList.toggle('text-white', state.volumeBoost === 3.0);
                     showToast(`مستوى الصوت: ${pct}%`);
+                });
+            }
+
+            // قائمة اختيار صوت نطق الإنجليزية
+            const englishVoiceSelect = document.getElementById('englishVoiceSelect');
+            if (englishVoiceSelect) {
+                populateEnglishVoices();
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.onvoiceschanged = populateEnglishVoices;
+                }
+                englishVoiceSelect.addEventListener('change', () => {
+                    state.selectedEnglishVoiceURI = englishVoiceSelect.value;
+                    safeStorage.set('botanical-en-voice', state.selectedEnglishVoiceURI);
+                    const label = englishVoiceSelect.options[englishVoiceSelect.selectedIndex]?.textContent || '';
+                    showToast(`صوت الإنجليزية: ${label}`);
                 });
             }
 
