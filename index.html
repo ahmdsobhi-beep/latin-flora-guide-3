@@ -1,826 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
-        window.__firebase_config = firebaseConfig;
-        window.__initial_auth_token = initialAuthToken;
-        window.__app_id = appId;
-            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxODIyMjc5Mzg1NTAxOTQ4NDk4NCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzE3OTNjZTA4YTRmMWE2MTNfaW5kZXguaHRtbC01ODIifSwiZXhwIjoxNzk2NzM0NjY5LCJpYXQiOjE3OTY3MzEwNjksImFsZyI6IlJTMjU2In0.E6dlewySTQ0S4ZlWHglbo9Njo3RhzSIevuMOBxaWIOlxAdiQdlRPES9bqCFd84WWKhZOl2wbn7LazTgZSdF42IHETy9S7OEoMnxd8wyVIaWEMpZ8GgnkGwAlemtrhGVy1oMJn49S3HEzEmkQgWVU_1Km30Dvzm_msObdvypy-7TMiebezI8SBvJ_CnH4LhB4ZtB6dmKc-DPF93YOsxmME2vnYj0tHkJeo54HI7sEPfVTV_XEzQTqil8N9ccVtv0VqaFPf1jtAwKrYf3ht77Ky9e7wpi2iGEB0D0Ak8wJJ8XLXWb0KMCduykmURH0VNOAi0wGMePeIivaSlfXKgETZQ","c_1793ce08a4f1a613_index.html-582")</script><script data-bard-client-injected="true">
-  document.addEventListener('input', (event) => {
-    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
-      const clonedDoc = document.cloneNode(true);
-      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
-      injectedScripts.forEach(el => el.remove());
-      window.parent.postMessage({
-        type: 'inlineEdit',
-        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
-      }, '*');
-    }
-  });
-</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const SCROLL_KEYS = new Set([
-    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
-  ]);
-  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
-
-  function isTextEntryTarget(target) {
-    if (!target) return false;
-    const tagName = target.tagName;
-    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
-        tagName === 'SELECT' || target.isContentEditable === true;
-  }
-
-  // An element absorbs the key only if it both overflows on the axis being
-  // scrolled and is configured to scroll on that axis. The cheap dimension
-  // test runs first because getComputedStyle forces a style recalc, and this
-  // runs on every keypress. Each axis is read from its own longhand: the
-  // 'overflow' shorthand serializes as two values when the axes differ, which
-  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
-  function canScroll(node, horizontal) {
-    const overflows = horizontal ? node.scrollWidth > node.clientWidth
-                                 : node.scrollHeight > node.clientHeight;
-    if (!overflows) return false;
-    const style = window.getComputedStyle(node);
-    const overflow = horizontal ? style.overflowX : style.overflowY;
-    return overflow === 'auto' || overflow === 'scroll';
-  }
-
-  // Walks up from the event target so nested scrollers keep their behavior.
-  // <body> is included because pages that pin the root height make it the
-  // scroll container.
-  function hasScrollableAncestor(target, horizontal) {
-    let node = target;
-    while (node && node !== document.documentElement) {
-      if (canScroll(node, horizontal)) return true;
-      node = node.parentElement;
-    }
-    return false;
-  }
-
-  function rootCanScroll(horizontal) {
-    const scroller = document.scrollingElement || document.documentElement;
-    if (!scroller) return false;
-    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
-    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
-                      : scroller.scrollHeight > window.innerHeight + 1;
-  }
-
-  window.addEventListener('keydown', function(event) {
-    if (!SCROLL_KEYS.has(event.key)) return;
-    if (event.defaultPrevented) return;
-    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
-    // reserved for shortcuts, so none of them are scroll intent.
-    if (event.altKey || event.metaKey || event.ctrlKey) return;
-
-    const target = event.target;
-    if (isTextEntryTarget(target)) return;
-
-    // Anything that can still absorb the scroll gets to keep it.
-    const horizontal = HORIZONTAL_KEYS.has(event.key);
-    if (rootCanScroll(horizontal)) return;
-    if (hasScrollableAncestor(target, horizontal)) return;
-
-    event.preventDefault();
-  }, {capture: true, passive: false});
-})();</script><script data-bard-client-injected="true">(function() {
-  // Ensure this script is executed only once
-  if (window.firebaseAuthBridgeScriptLoaded) {
-    return;
-  }
-  window.firebaseAuthBridgeScriptLoaded = true;
-
-  let nextTokenPromiseId = 0;
-
-  // Stores { resolve, reject } for ongoing token requests
-  const pendingTokenPromises = {};
-
-  // Listen for messages from the Host Application
-  window.addEventListener('message', function(event) {
-
-    const messageData = event.data;
-
-  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
-      const { success, token, error, promiseId } = messageData ?? {};
-      if (pendingTokenPromises[promiseId]) {
-        if (success) {
-          pendingTokenPromises[promiseId].resolve(token);
-        } else {
-          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
-        }
-        delete pendingTokenPromises[promiseId];
-      }
-    }
-  });
-
-  // Expose a function for the Generated App to request a new Firebase token
-  window.requestNewFirebaseToken = function() {
-    const currentPromiseId = nextTokenPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingTokenPromises[currentPromiseId] = { resolve, reject };
-    });
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({
-        type: 'REQUEST_NEW_FIREBASE_TOKEN',
-        promiseId: currentPromiseId
-      }, '*');
-    } else {
-      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
-      delete pendingTokenPromises[currentPromiseId];
-    }
-    return promise;
-  };
-})();</script><script data-bard-client-injected="true">
-let realOriginalGetUserMedia = null;
-if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-}
-
-(function() {
-  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
-    try {
-      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
-        get: function() {
-          return undefined; // Or throw an error
-        },
-        configurable: false
-      });
-    } catch (error) {
-      console.error("Error defining prototype getter:", error);
-    }
-  }
-})();
-
-(function() {
-  const pendingMediaResolvers = {};
-  let nextMediaPromiseId = 0;
-
-  function requestMediaPermissions(constraints) {
-    const mediaPromiseId = nextMediaPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingMediaResolvers[mediaPromiseId] = (granted) => {
-        delete pendingMediaResolvers[mediaPromiseId];
-        resolve(granted);
-      };
-    });
-
-    window.parent.postMessage({
-      type: 'requestMediaPermission',
-      constraints: constraints,
-      promiseId: mediaPromiseId,
-    }, '*');
-
-    return promise;
-  }
-
-  let originalGetUserMedia = realOriginalGetUserMedia;
-
-  function interceptGetUserMedia() {
-    if (navigator.mediaDevices) {
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: function(constraints) {
-          return requestMediaPermissions(constraints).then((granted) => {
-            if (granted) {
-              if (originalGetUserMedia) {
-                return originalGetUserMedia(constraints);
-              } else {
-                throw new Error("Original getUserMedia not available.");
-              }
-            } else {
-              throw new DOMException('Permission denied', 'NotAllowedError');
-            }
-          });
-        },
-        writable: false,
-        configurable: false
-      });
-    }
-  }
-
-  interceptGetUserMedia();
-
-  const observer = new MutationObserver(function(mutationsList, observer) {
-    for (const mutation of mutationsList) {
-      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'childList' && mutation.addedNodes) {
-        mutation.addedNodes.forEach(node => {
-          if (node === navigator.mediaDevices) {
-            interceptGetUserMedia();
-          }
-        });
-      }
-    }
-  });
-
-  function interceptSpeechRecognition() {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-      return;
-    }
-
-    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    const SpeechRecognitionWrapper = function(...args) {
-      const recognizer = new OriginalSpeechRecognition(...args);
-      const originalStart = recognizer.start.bind(recognizer);
-
-      recognizer.start = function() {
-        requestMediaPermissions({ audio: true }).then(granted => {
-          if (granted) {
-            originalStart();
-          } else {
-            const errorEvent = new SpeechRecognitionErrorEvent('error');
-            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
-            recognizer.dispatchEvent(errorEvent);
-          }
-        });
-      };
-
-      return recognizer;
-    };
-
-    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
-    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
-
-    if (window.SpeechRecognition) {
-      window.SpeechRecognition = SpeechRecognitionWrapper;
-    }
-    if (window.webkitSpeechRecognition) {
-      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
-    }
-  }
-
-  interceptSpeechRecognition();
-
-  window.addEventListener('message', function(event) {
-    if (event.data) {
-      if (event.data.type === 'resolveMediaPermission') {
-        const { promiseId, granted } = event.data;
-        if (pendingMediaResolvers[promiseId]) {
-          pendingMediaResolvers[promiseId](granted);
-        }
-      }
-    }
-  });
-
-})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
-function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
-
- Copyright The Closure Library Authors.
- SPDX-License-Identifier: Apache-2.0
-*/
-function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
-let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
-null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
-G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
-16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
-(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
-(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
-url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
-</script><script data-bard-client-injected="true">((function(modelInformation) {
-  const originalFetch = window.fetch;
-  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
-  let googleLlmBaseApiUrls = [
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
-  ];
-  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-    );
-  });
-  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-
-  const pendingFetchResolvers = {};
-  let nextPromiseId = 0;
-
-  function handleStringInput(input, optionsArgument) {
-    const actualUrl = input;
-    const fetchCallArgs = [actualUrl, optionsArgument];
-    const effectiveOptions = optionsArgument || {};
-    const bodyForApiKeyCheck = effectiveOptions.body;
-    const bodyForPostMessage = effectiveOptions.body;
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  function handleRequestInput(input, optionsArgument) {
-    const actualUrl = input.url;
-    const fetchCallArgs = [input, optionsArgument];
-    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (optionsArgument) {
-      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
-      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
-      if ('body' in optionsArgument) {
-        bodyForApiKeyCheck = optionsArgument.body;
-        bodyForPostMessage = optionsArgument.body;
-      } else {
-        bodyForApiKeyCheck = undefined;
-        bodyForPostMessage = input.body;
-      }
-    } else {
-      bodyForApiKeyCheck = undefined;
-      bodyForPostMessage = input.body;
-    }
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  window.fetch = function(input, optionsArgument) {
-    let actualUrl;
-    let fetchCallArgs;
-    let effectiveOptions = {};
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (typeof input === 'string') {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
-    } else if (input instanceof Request) {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
-    } else {
-      return originalFetch.apply(window, [input, optionsArgument]);
-    }
-
-    effectiveOptions.method = effectiveOptions.method || 'GET';
-    if (!effectiveOptions.headers) {
-      effectiveOptions.headers = new Headers();
-    }
-
-
-    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
-      let apiKeyIsNull = true;
-
-      const regex = new RegExp("models/([^:]+)");
-      const modelNameMatch = actualUrl.match(regex);
-      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
-
-
-      try {
-        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
-        const apiKeyParam = urlObject.searchParams.get('key');
-        if (apiKeyParam) {
-          apiKeyIsNull = false;
-        }
-      } catch (e) {
-        // Continue checks even if URL parsing fails
-      }
-
-      if (apiKeyIsNull && effectiveOptions.headers) {
-        const h = new Headers(effectiveOptions.headers);
-        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
-        if (apiKeyHeaderValue) {
-          apiKeyIsNull = false;
-          return originalFetch.apply(window, fetchCallArgs);
-        }
-      }
-
-      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
-        try {
-          const bodyData = JSON.parse(bodyForApiKeyCheck);
-          if (bodyData && bodyData.apiKey) {
-            apiKeyIsNull = false;
-            return originalFetch.apply(window, fetchCallArgs);
-          }
-        } catch (e) {
-          // Ignore JSON parsing errors
-        }
-      }
-
-      if(apiKeyIsNull) {
-        const promiseId = nextPromiseId++;
-        const promise = new Promise((resolve) => {
-          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
-            delete pendingFetchResolvers[promiseId];
-            resolve(resolvedResponse);
-          };
-        });
-
-        let serializedBodyForPostMessage;
-        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
-            serializedBodyForPostMessage = bodyForPostMessage;
-        } else if (bodyForPostMessage instanceof ReadableStream) {
-            serializedBodyForPostMessage = null;
-        } else {
-            try {
-                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
-            } catch (e) {
-                serializedBodyForPostMessage = null;
-            }
-        }
-
-        const messageOptions = {
-            method: effectiveOptions.method,
-            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
-            body: serializedBodyForPostMessage
-        };
-
-        window.parent.postMessage({
-          type: 'requestFetch',
-          url: actualUrl,
-          modelName: modelName,
-          options: messageOptions,
-          promiseId: promiseId,
-        }, '*');
-
-        return promise;
-      }
-      return originalFetch.apply(window, fetchCallArgs);
-    }
-    return originalFetch.apply(window, fetchCallArgs);
-  };
-
-  window.addEventListener('message', function(event) {
-    if (event.data && event.data.type === 'resolveFetch') {
-      const { promiseId, response } = event.data;
-      if (pendingFetchResolvers[promiseId]) {
-        try {
-          const reconstructedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: new Headers(response.headers),
-          });
-          pendingFetchResolvers[promiseId](reconstructedResponse);
-        } catch (error) {
-          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
-        }
-      }
-    }
-  });
-
-}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
-  const OVERLAY_SELECTOR =
-    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
-
-  function isVisibleOverlay(element) {
-    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
-      return false;
-    }
-    if (window.getComputedStyle(element).visibility === 'hidden') {
-      return false;
-    }
-    for (let cur = element; cur; cur = cur.parentElement) {
-      if (window.getComputedStyle(cur).display === 'none') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function hasOpenOverlay() {
-    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
-    for (let i = 0; i < candidates.length; i++) {
-      if (isVisibleOverlay(candidates[i])) {
-        return true;
-      }
-    }
-    try {
-      if (document.querySelector('[popover]:popover-open')) {
-        return true;
-      }
-    } catch (e) {
-      // Ignore engines that do not support :popover-open.
-    }
-    return false;
-  }
-
-  function isNonEmptySearchInput(target) {
-    return (
-      Boolean(target) &&
-      target.tagName === 'INPUT' &&
-      typeof target.type === 'string' &&
-      target.type.toLowerCase() === 'search' &&
-      typeof target.value === 'string' &&
-      target.value.length > 0
-    );
-  }
-
-  function shouldIgnoreEscape(event) {
-    return (
-      event.key !== 'Escape' ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.isComposing ||
-      event.repeat ||
-      event.keyCode === 229 ||
-      isNonEmptySearchInput(event.target)
-    );
-  }
-
-  let shouldIgnoreCaptureState = false;
-
-  window.addEventListener(
-    'keydown',
-    function(event) {
-      if (event.key === 'Escape') {
-        shouldIgnoreCaptureState =
-          hasOpenOverlay() || isNonEmptySearchInput(event.target);
-      }
-    },
-    {capture: true},
-  );
-
-  window.addEventListener('keydown', function(event) {
-    if (
-      shouldIgnoreEscape(event) ||
-      event.defaultPrevented ||
-      shouldIgnoreCaptureState
-    ) {
-      return;
-    }
-    const wasBlockedOnCapture = shouldIgnoreCaptureState;
-    queueMicrotask(function() {
-      if (event.defaultPrevented || wasBlockedOnCapture) {
-        return;
-      }
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({'type': 'escapeKey'}, '*');
-      }
-    });
-  });
-})();</script><script data-bard-client-injected="true">(function() {
-  function normalizeSlug(str) {
-    try {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^p{L}p{N}s_-]/gu, '')
-        .replace(/s+/g, '-');
-    } catch (e) {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9s_-]/g, '')
-        .replace(/s+/g, '-');
-    }
-  }
-
-  function findTargetElement(hash) {
-    if (!hash || hash === '#') {
-      return null;
-    }
-    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
-    let decodedId = rawId;
-    try {
-      decodedId = decodeURIComponent(rawId);
-    } catch (e) {
-      // Ignore URI malformed errors.
-    }
-
-    // 1. Direct ID match (raw and decoded).
-    let target = document.getElementById(rawId) || document.getElementById(decodedId);
-    if (target) {
-      return target;
-    }
-
-    // 2. Name attribute match (<a name="...">).
-    try {
-      if (typeof CSS !== 'undefined' && CSS.escape) {
-        target =
-          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
-          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
-      } else {
-        const namedElements = document.getElementsByName(rawId);
-        if (namedElements && namedElements.length > 0) {
-          return namedElements[0];
-        }
-      }
-    } catch (e) {
-      // Ignore querySelector syntax errors.
-    }
-    if (target) {
-      return target;
-    }
-
-    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
-    const targetSlug = normalizeSlug(decodedId);
-    if (targetSlug) {
-      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-        if (normalizeSlug(heading.textContent || '') === targetSlug) {
-          return heading;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  document.addEventListener('click', function(event) {
-    const target = event.target;
-    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
-    if (!anchor) {
-      return;
-    }
-
-    const href = anchor.getAttribute('href');
-    if (
-      !href ||
-      href.trim().toLowerCase().startsWith('javascript:') ||
-      anchor.hasAttribute('download')
-    ) {
-      return;
-    }
-
-    // Check if the link is an in-page hash / anchor link.
-    if (href.startsWith('#')) {
-      event.preventDefault();
-      const targetElement = findTargetElement(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-      return;
-    }
-
-    // Check if the URL has the same origin/pathname but with a hash.
-    try {
-      const url = new URL(anchor.href, window.location.href);
-      if (
-        url.hash &&
-        url.origin === window.location.origin &&
-        url.pathname === window.location.pathname
-      ) {
-        event.preventDefault();
-        const targetElement = findTargetElement(url.hash);
-        if (targetElement) {
-          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-        }
-        return;
-      }
-    } catch (e) {
-      // Fall through if URL parsing fails.
-    }
-
-    // For all external or full navigation links, prevent iframe-level navigation
-    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
-    // safely in a new tab/window.
-    if (anchor.target !== '_blank') {
-      event.preventDefault();
-      window.open(anchor.href, '_blank', 'noopener,noreferrer');
-    }
-  }, {capture: true});
-})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const originalConsoleLog = console.log;
-  const originalConsoleError = console.error;
-
-    /**
-   * Normalizes an error event or a promise rejection reason into a structured error object.
-   * @param {*} errorEventOrReason The error object or reason.
-   * @return {object} Structured error data { message, name, stack }.
-   */
-  function getErrorObject(errorEventOrReason) {
-    if (errorEventOrReason instanceof Error) {
-      return {
-        message: errorEventOrReason.message,
-        name: errorEventOrReason.name,
-        stack: errorEventOrReason.stack,
-      };
-    }
-    // Fallback for non-Error objects.
-    try {
-      return {
-        message: JSON.stringify(errorEventOrReason),
-        name: 'UnknownErrorType',
-        stack: null,
-      };
-    } catch (e) {
-      return {
-        message: String(errorEventOrReason),
-        name: 'UnknownErrorTypeNonStringifiable',
-        stack: null,
-      };
-    }
-  }
-
-  /**
-   * Converts an array of arguments (from log/error) into a single string.
-   * Handles Error objects specially to include their message and stack.
-   * @param {Array<*>} args - Arguments passed to console methods.
-   * @return {string} A string representation of the arguments.
-   */
-  function stringifyArgs(args) {
-    return args
-      .map((arg) => {
-        if (arg instanceof Error) {
-          const {message, stack} = arg;
-          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
-        }
-        if (typeof arg === 'object' && arg !== null) {
-          try {
-            return JSON.stringify(arg);
-          } catch (error) {
-            return '[Circular Object]';
-          }
-        } else {
-          return String(arg);
-        }
-      })
-      .join(' ');
-  }
-
-  console.log = function(...args) {
-    const logString = stringifyArgs(args);
-    window.parent.postMessage({ type: 'log', message: logString }, '*');
-    originalConsoleLog.apply(console, args);
-  };
-
-  console.error = function(...args) {
-    let errorData;
-    if (args.length > 0 && args[0] instanceof Error) {
-      const err = args[0];
-      // If the first arg is an Error, capture its details.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        ...getErrorObject(err),
-        rawArgsString: stringifyArgs(args.slice(1)),
-        timestamp: new Date().toISOString(),
-      };
-    } else {
-      // If not an Error object, treat all args as a general error message.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        message: stringifyArgs(args),
-        name: 'ConsoleLoggedError',
-        stack: null,
-        timestamp: new Date().toISOString(),
-      };
-    }
-    window.parent.postMessage(errorData, '*');
-    originalConsoleError.apply(console, args);
-  };
-
-  // Listen for global unhandled synchronous errors.
-  window.addEventListener('error', function(event) {
-    const errorDetails = event.error ? getErrorObject(event.error) : {
-      message: event.message,
-      name: 'GlobalError',
-      stack: null,
-      filename: event.filename,
-      lineno: event.lineno,
-      colno: event.colno,
-    };
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'global',
-      ...errorDetails,
-      message: errorDetails.message || event.message,
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-  // Listen for unhandled promise rejections (asynchronous errors).
-  window.addEventListener('unhandledrejection', function(event) {
-    const errorDetails = getErrorObject(event.reason);
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'unhandledrejection',
-      ...errorDetails,
-      message: errorDetails.message || 'Unhandled Promise Rejection',
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-})();</script>
+<html lang="ar" dir="rtl">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>موسوعة نطق الأسماء العلمية للنباتات</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -847,7 +33,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         .wave-bar:nth-child(2) { animation-delay: 0.15s; }
         .wave-bar:nth-child(3) { animation-delay: 0.3s; }
     </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Cairo, Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-4{bottom:1rem}.left-3{left:0.75rem}.left-4{left:1rem}.right-3\.5{right:0.875rem}.right-4{right:1rem}.top-0{top:0px}.top-1\/2{top:50%}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-24{height:6rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-10{height:2.5rem}.h-3\.5{height:0.875rem}.h-5{height:1.25rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.w-0\.5{width:0.125rem}.w-10{width:2.5rem}.w-3\.5{width:0.875rem}.w-5{width:1.25rem}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.flex-1{flex:1 1 0%}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-crosshair{cursor:crosshair}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-0\.5{gap:0.125rem}.gap-3\.5{gap:0.875rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-950\/75{background-color:rgb(2 6 23 / 0.75)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-emerald-600{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-teal-700{--tw-gradient-to:#0f766e var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-1\.5{padding:0.375rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.pb-1{padding-bottom:0.25rem}.pb-3{padding-bottom:0.75rem}.pl-10{padding-left:2.5rem}.pr-10{padding-right:2.5rem}.pt-1{padding-top:0.25rem}.pt-2\.5{padding-top:0.625rem}.text-left{text-align:left}.text-center{text-align:center}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.italic{font-style:italic}.leading-tight{line-height:1.25}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-600\/20{--tw-shadow-color:rgb(5 150 105 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-emerald-500{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:border-emerald-400:hover{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-700:hover{--tw-bg-opacity:1;background-color:rgb(126 34 206 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:text-emerald-600:hover{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:brightness-105:hover{--tw-brightness:brightness(1.05);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.dark\:block:is(.dark *){display:block}.dark\:hidden:is(.dark *){display:none}.dark\:border-amber-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(146 64 14 / var(--tw-border-opacity, 1))}.dark\:border-emerald-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(6 95 70 / var(--tw-border-opacity, 1))}.dark\:border-sky-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(3 105 161 / var(--tw-border-opacity, 1))}.dark\:border-sky-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(7 89 133 / var(--tw-border-opacity, 1))}.dark\:border-slate-600:is(.dark *){--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.dark\:border-slate-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.dark\:border-slate-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.dark\:border-emerald-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(4 120 87 / var(--tw-border-opacity, 1))}.dark\:bg-amber-950\/50:is(.dark *){background-color:rgb(69 26 3 / 0.5)}.dark\:bg-emerald-950\/60:is(.dark *){background-color:rgb(2 44 34 / 0.6)}.dark\:bg-sky-950\/40:is(.dark *){background-color:rgb(8 47 73 / 0.4)}.dark\:bg-sky-950\/60:is(.dark *){background-color:rgb(8 47 73 / 0.6)}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-800\/60:is(.dark *){background-color:rgb(30 41 59 / 0.6)}.dark\:bg-slate-800\/90:is(.dark *){background-color:rgb(30 41 59 / 0.9)}.dark\:bg-slate-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-900\/90:is(.dark *){background-color:rgb(15 23 42 / 0.9)}.dark\:bg-slate-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.dark\:bg-emerald-950\/70:is(.dark *){background-color:rgb(2 44 34 / 0.7)}.dark\:bg-slate-800\/70:is(.dark *){background-color:rgb(30 41 59 / 0.7)}.dark\:bg-emerald-950\/80:is(.dark *){background-color:rgb(2 44 34 / 0.8)}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-sky-200:is(.dark *){--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.dark\:text-sky-300:is(.dark *){--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:hover\:border-emerald-600:hover:is(.dark *){--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.dark\:hover\:bg-slate-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:hover\:text-emerald-400:hover:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:focus\:bg-slate-900:focus:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:left-auto{left:auto}.sm\:right-6{right:1.5rem}.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+</head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
     <!-- الشريط العلوي -->
@@ -858,7 +44,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     <!-- أيقونة الكتاب (5 ضغطات متتالية تفتح استوديو المطور) -->
                     <button id="secretStudioTrigger" type="button" title="موسوعة النباتات" class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 active:scale-95 transition select-none">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                         </svg>
                     </button>
                     <div>
@@ -874,13 +60,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         <span id="autoFetchAudioText">تحميل الصوتيات تلقائياً</span>
                     </button>
 
-                    <label id="publicZipUploadLabel" class="cursor-pointer px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 hover:bg-sky-100 transition bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-700">
+                    <label id="publicZipUploadLabel" class="cursor-pointer px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold flex items-center gap-1.5 hover:bg-sky-100 transition">
                         <span>📦</span>
-                        <span id="publicZipUploadText">الصوتيات مدمجة ✓</span>
+                        <span id="publicZipUploadText">رفع ملف الصوتيات</span>
                         <input id="publicZipBundleInput" type="file" accept=".zip" class="hidden">
                     </label>
 
-                    <button id="publicDownloadOfflineBtn" type="button" title="تحميل نسخة تعمل بدون رفع ملفات مستقبلاً" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5 hover:bg-emerald-700 shadow-xs transition hidden"><span>💾</span><span>حفظ نسخة جاهزة على جهازي</span></button>
+                    <button id="publicDownloadOfflineBtn" type="button" title="تحميل نسخة تعمل بدون رفع ملفات مستقبلاً" class="hidden px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5 hover:bg-emerald-700 shadow-xs transition">
+                        <span>💾</span>
+                        <span>حفظ نسخة جاهزة على جهازي</span>
+                    </button>
 
                     <button id="autoPlayBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold flex items-center gap-1.5 hover:bg-emerald-100 transition">
                         <span id="autoPlayIcon">▶</span>
@@ -891,13 +80,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         1.0x
                     </button>
 
+                    <button id="volumeBoostBtn" type="button" title="تضخيم مستوى الصوت" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold hover:bg-emerald-100 transition latin-text">
+                        🔊 300%
+                    </button>
+
                     <button id="quizToggleBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold hover:bg-amber-100 transition">
                         وضع الاختبار
                     </button>
 
                     <button id="themeToggleBtn" type="button" title="تبديل المظهر" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                        <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                        <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                     </button>
                 </div>
             </div>
@@ -905,7 +98,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <!-- شريط البحث -->
             <div class="mt-3 relative">
                 <input id="searchInput" type="text" placeholder="ابحث بالاسم العربي، الاسم العلمي اللاتيني، أو اسم العائلة..." class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 text-sm outline-none transition">
-                <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 <button id="clearSearchBtn" type="button" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold px-1.5 py-0.5 rounded-lg">✕</button>
             </div>
 
@@ -939,7 +132,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                 <div>
                     <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">🎛️ استوديو المطور وضبط الصوتيات</h2>
-                    <p id="studioAudioStatus" class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">✅ تم تحميل 92 مقطعاً صوتياً من ملف الـ ZIP بنجاح</p>
+                    <p id="studioAudioStatus" class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">جاهز للاستيراد والتعديل</p>
                 </div>
                 <button id="closeDevStudioBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold hover:bg-slate-200">✕</button>
             </div>
@@ -988,17 +181,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <div class="mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <label class="text-xs font-bold text-slate-700 dark:text-slate-300">اختر العائلة أو النبات للمراجعة:</label>
-                    <select id="studioClipSelect" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold outline-none"><option value="fam-1">fam-1 — العائلة النجيلية (Poaceae (Gramineae))</option><option value="p-1">p-1 — القمح (Triticum sp.)</option><option value="p-2">p-2 — الشعير (Hordeum sp.)</option><option value="p-3">p-3 — الأرز (Oryza sativa)</option><option value="p-4">p-4 — الذرة الشامية (Zea mays)</option><option value="p-5">p-5 — الذرة الرفيعة (Sorghum vulgare)</option><option value="p-6">p-6 — قصب السكر (Saccharum sp.)</option><option value="p-7">p-7 — الزمير (Avena sp.)</option><option value="p-8">p-8 — أبو ركبة (Echinochloa colona)</option><option value="p-9">p-9 — الحجنة (البوص) (Phragmites communis)</option><option value="p-10">p-10 — الحلفا (Imperata cylindrica)</option><option value="p-11">p-11 — الدنيبة (Echinochloa crus-galli)</option><option value="p-12">p-12 — الصامة (Lolium multiflorum)</option><option value="p-13">p-13 — النجيل (Cynodon dactylon)</option><option value="p-14">p-14 — النسيلة (Echinochloa stagnina)</option><option value="p-15">p-15 — ديل القط (Polypogon monspeliensis)</option><option value="fam-2">fam-2 — العائلة الهالوكية (Orobanchaceae)</option><option value="p-16">p-16 — هالوك الفول (Orobanche crenata)</option><option value="fam-3">fam-3 — العائلة الباذنجانية (Solanaceae)</option><option value="p-17">p-17 — الداتورا (Datura stramonium)</option><option value="p-18">p-18 — عنب الديب (Solanum nigrum)</option><option value="fam-4">fam-4 — العائلة السعدية (Cyperaceae)</option><option value="p-19">p-19 — السعد الطويل (Cyperus longus)</option><option value="p-20">p-20 — السعد القصير (Cyperus rotundus)</option><option value="p-21">p-21 — السمار الحلو (Cyperus dives)</option><option value="p-22">p-22 — العجيرة (Cyperus difformis)</option><option value="fam-5">fam-5 — العائلة الحريقية (Urticaceae)</option><option value="p-23">p-23 — الحريق (Urtica urens)</option><option value="fam-6">fam-6 — العائلة الحماضية (Polygonaceae)</option><option value="p-24">p-24 — الحميض (Rumex dentatus)</option><option value="p-25">p-25 — ضرس العجوز (Emex spinosa)</option><option value="fam-7">fam-7 — العائلة الخبازية (Malvaceae)</option><option value="p-26">p-26 — القطن (Gossypium sp.)</option><option value="p-27">p-27 — التيل (Hibiscus cannabinus)</option><option value="p-28">p-28 — التيل الشيطاني (Hibiscus trionum)</option><option value="p-29">p-29 — ملوخية إبليس (Sida alba)</option><option value="p-30">p-30 — الخبيزة (Malva parviflora)</option><option value="p-31">p-31 — القطن الهندي (Gossypium sp.)</option><option value="fam-8">fam-8 — العائلة الخيمية (Apiaceae (Umbelliferae))</option><option value="p-32">p-32 — الخلة (Ammi majus)</option><option value="fam-9">fam-9 — العائلة الربيعية (Primulaceae)</option><option value="p-33">p-33 — الزغلنت (Anagallis arvensis)</option><option value="fam-10">fam-10 — العائلة الرجلية (Portulacaceae)</option><option value="p-34">p-34 — الرجلة (Portulaca oleracea)</option><option value="fam-11">fam-11 — العائلة الرمرامية (Chenopodiaceae)</option><option value="p-35">p-35 — بنجر السكر (Beta vulgaris)</option><option value="p-36">p-36 — الخريزة (Salicornia sp.)</option><option value="p-37">p-37 — الزربيح (Chenopodium murale)</option><option value="p-38">p-38 — السلق (Beta vulgaris)</option><option value="fam-12">fam-12 — العائلة الزيزفونية (Tiliaceae)</option><option value="p-39">p-39 — الملوخية الشيطاني (Corchorus olitorius)</option><option value="fam-13">fam-13 — العائلة السوسبية (Euphorbiaceae)</option><option value="p-40">p-40 — الخروع (Ricinus communis)</option><option value="p-41">p-41 — أم اللبن (Euphorbia peplus)</option><option value="p-42">p-42 — لبن الحمار (Euphorbia prunifolia)</option><option value="fam-14">fam-14 — العائلة الصليبية (Brassicaceae (Cruciferae))</option><option value="p-43">p-43 — الحارة (حب الرشاد) (Lepidium sativum)</option><option value="p-44">p-44 — الكبر (الخردل البري) (Sinapis arvensis)</option><option value="p-45">p-45 — فجل الجمل (Sisymbrium irio)</option><option value="p-46">p-46 — كيس الراعي (Capsella bursa-pastoris)</option><option value="fam-15">fam-15 — العائلة العليقية (Convolvulaceae)</option><option value="p-47">p-47 — العليق (Convolvulus arvensis)</option><option value="p-48">p-48 — حامول البرسيم (Cuscuta planiflora)</option><option value="fam-16">fam-16 — العائلة المركبة (Asteraceae (Compositae))</option><option value="p-49">p-49 — الجعضيض (Sonchus oleraceus)</option><option value="p-50">p-50 — السريس (Cichorium pumilum)</option><option value="p-51">p-51 — الشبيط (Xanthium spinosum)</option><option value="p-52">p-52 — القرطم (Carthamus tinctorius)</option><option value="p-53">p-53 — عباد الشمس (Helianthus annuus)</option><option value="p-54">p-54 — البرنوف (Conyza dioscoridis)</option><option value="fam-17">fam-17 — العائلة عرف الديك (Amaranthaceae)</option><option value="p-55">p-55 — عرف الديك (Amaranthus caudatus)</option><option value="fam-18">fam-18 — عائلة لسان الحمل (Plantaginaceae)</option><option value="p-56">p-56 — لسان الحمل العريض (Plantago major)</option><option value="p-57">p-57 — لسان الحمل الطويل (Plantago lanceolata)</option><option value="fam-19">fam-19 — العائلة البقولية (Fabaceae (Leguminosae))</option><option value="p-58">p-58 — البرسيم المصري (Trifolium alexandrinum)</option><option value="p-59">p-59 — الفول البلدي (Vicia faba)</option><option value="p-60">p-60 — الحمص (Cicer arietinum)</option><option value="p-61">p-61 — البرسيم الحجازي (Medicago sativa)</option><option value="p-62">p-62 — الحندقوق (النفل المر) (Melilotus indicus)</option><option value="p-63">p-63 — الدحريج (Vicia monantha)</option><option value="p-64">p-64 — النفل (Medicago hispida)</option><option value="p-65">p-65 — فول الصويا (Glycine max)</option><option value="p-66">p-66 — الفول السوداني (Arachis hypogaea)</option><option value="p-67">p-67 — اللبلاب (Dolichos lablab)</option><option value="p-68">p-68 — لوبيا العلف (Vigna sinensis)</option><option value="p-69">p-69 — البرسيم الفارسي (Trifolium resupinatum)</option><option value="fam-20">fam-20 — العائلة الكتانية (Linaceae)</option><option value="p-70">p-70 — الكتان (Linum usitatissimum)</option><option value="fam-21">fam-21 — العائلة السمسمية (Pedaliaceae)</option><option value="p-71">p-71 — السمسم (Sesamum indicum)</option></select>
+                    <select id="studioClipSelect" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold outline-none"></select>
                 </div>
 
                 <!-- الموجة الصوتية -->
                 <div class="relative bg-slate-900 rounded-xl p-2 border border-slate-700">
                     <div class="flex justify-between text-[10px] text-slate-400 latin-text mb-1">
-                        <span id="wfWindowStart">00:01.65</span>
+                        <span id="wfWindowStart">00:00.00</span>
                         <span>اسحب بالماوس على الموجة لتحديد المقطع</span>
-                        <span id="wfWindowEnd">00:07.65</span>
+                        <span id="wfWindowEnd">00:05.00</span>
                     </div>
-                    <canvas id="waveformCanvas" class="w-full h-24 rounded-lg cursor-crosshair block" width="400" height="96"></canvas>
+                    <canvas id="waveformCanvas" class="w-full h-24 rounded-lg cursor-crosshair block"></canvas>
                 </div>
 
                 <!-- حقول البداية والنهاية -->
@@ -1036,6 +229,1233 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
     </div>
 
-    
+    <script>
+        // حماية التخزين المحلي في المتصفحات المقيدة
+        const safeStorage = {
+            get(key) {
+                try { return localStorage.getItem(key); } catch (e) { return null; }
+            },
+            set(key, val) {
+                try { localStorage.setItem(key, val); } catch (e) {}
+            }
+        };
 
-</body></html>
+        // قاعدة بيانات العائلات الـ 21 والنباتات الـ 71
+        const BOTANICAL_DATA = [
+            {
+                id: 'fam-1',
+                arabicFamily: 'العائلة النجيلية',
+                scientificFamily: 'Poaceae (Gramineae)',
+                phoneticFamily: 'Po-a-ce-ae / بو-آ-سي-إي',
+                plants: [
+                    { id: 'p-1', arabic: 'القمح', english: 'Wheat', scientific: 'Triticum sp.', phonetic: 'Tri-ti-cum / تْري-تي-كَم' },
+                    { id: 'p-2', arabic: 'الشعير', english: 'Barley', scientific: 'Hordeum sp.', phonetic: 'Hor-de-um / هور-دي-أَم' },
+                    { id: 'p-3', arabic: 'الأرز', english: 'Rice', scientific: 'Oryza sativa', phonetic: 'O-ry-za sa-ti-va / أو-راي-زا سا-تي-فا' },
+                    { id: 'p-4', arabic: 'الذرة الشامية', english: 'Corn', scientific: 'Zea mays', phonetic: 'Ze-a mays / زي-آ مايز' },
+                    { id: 'p-5', arabic: 'الذرة الرفيعة', english: 'Sorghum', scientific: 'Sorghum vulgare', phonetic: 'Sor-ghum vul-ga-re / سور-غَم فُل-جا-ري' },
+                    { id: 'p-6', arabic: 'قصب السكر', english: 'Sugar cane', scientific: 'Saccharum sp.', phonetic: 'Sac-cha-rum / سا-كا-رَم' },
+                    { id: 'p-7', arabic: 'الزمير', scientific: 'Avena sp.', phonetic: 'A-ve-na / أ-في-نا' },
+                    { id: 'p-8', arabic: 'أبو ركبة', scientific: 'Echinochloa colona', phonetic: 'E-chi-no-chlo-a co-lo-na / إ-كي-نو-كلو-آ كو-لو-نا' },
+                    { id: 'p-9', arabic: 'الحجنة (البوص)', scientific: 'Phragmites communis', phonetic: 'Phrag-mi-tes com-mu-nis / فراغ-ماي-تيس كو-ميو-نيس' },
+                    { id: 'p-10', arabic: 'الحلفا', scientific: 'Imperata cylindrica', phonetic: 'Im-pe-ra-ta cy-lin-dri-ca / إم-بي-را-تا سي-لين-دري-كا' },
+                    { id: 'p-11', arabic: 'الدنيبة', scientific: 'Echinochloa crus-galli', phonetic: 'E-chi-no-chlo-a crus-gal-li / إ-كي-نو-كلو-آ كروس-جا-لي' },
+                    { id: 'p-12', arabic: 'الصامة', scientific: 'Lolium multiflorum', phonetic: 'Lo-li-um mul-ti-flo-rum / لو-لي-أَم مَل-تي-فلو-رَم' },
+                    { id: 'p-13', arabic: 'النجيل', scientific: 'Cynodon dactylon', phonetic: 'Cy-no-don dac-ty-lon / سي-نو-دون داك-تي-لون' },
+                    { id: 'p-14', arabic: 'النسيلة', scientific: 'Echinochloa stagnina', phonetic: 'E-chi-no-chlo-a stag-ni-na / إ-كي-نو-كلو-آ ستاج-ني-نا' },
+                    { id: 'p-15', arabic: 'ديل القط', scientific: 'Polypogon monspeliensis', phonetic: 'Po-ly-po-gon mon-spe-li-en-sis / بو-لي-بو-جون مون-سبي-لي-إن-سيس' }
+                ]
+            },
+            {
+                id: 'fam-2',
+                arabicFamily: 'العائلة الهالوكية',
+                scientificFamily: 'Orobanchaceae',
+                phoneticFamily: 'O-ro-ban-cha-ce-ae / أو-رو-بان-كا-سي-إي',
+                plants: [
+                    { id: 'p-16', arabic: 'هالوك الفول', scientific: 'Orobanche crenata', phonetic: 'O-ro-ban-che cre-na-ta / أو-رو-بان-كي كري-نا-تا' }
+                ]
+            },
+            {
+                id: 'fam-3',
+                arabicFamily: 'العائلة الباذنجانية',
+                scientificFamily: 'Solanaceae',
+                phoneticFamily: 'So-la-na-ce-ae / سو-لا-نا-سي-إي',
+                plants: [
+                    { id: 'p-17', arabic: 'الداتورا', scientific: 'Datura stramonium', phonetic: 'Da-tu-ra stra-mo-ni-um / دا-تو-را سترا-مو-ني-أَم' },
+                    { id: 'p-18', arabic: 'عنب الديب', scientific: 'Solanum nigrum', phonetic: 'So-la-num ni-grum / سو-لا-نَم ناي-جرَم' }
+                ]
+            },
+            {
+                id: 'fam-4',
+                arabicFamily: 'العائلة السعدية',
+                scientificFamily: 'Cyperaceae',
+                phoneticFamily: 'Cy-pe-ra-ce-ae / سي-بي-را-سي-إي',
+                plants: [
+                    { id: 'p-19', arabic: 'السعد الطويل', scientific: 'Cyperus longus', phonetic: 'Cy-pe-rus lon-gus / سي-بي-رَس لون-جَس' },
+                    { id: 'p-20', arabic: 'السعد القصير', scientific: 'Cyperus rotundus', phonetic: 'Cy-pe-rus ro-tun-dus / سي-بي-رَس رو-تَن-دَس' },
+                    { id: 'p-21', arabic: 'السمار الحلو', scientific: 'Cyperus dives', phonetic: 'Cy-pe-rus di-ves / سي-بي-رَس داي-فيس' },
+                    { id: 'p-22', arabic: 'العجيرة', scientific: 'Cyperus difformis', phonetic: 'Cy-pe-rus dif-for-mis / سي-بي-رَس دي-فور-ميس' }
+                ]
+            },
+            {
+                id: 'fam-5',
+                arabicFamily: 'العائلة الحريقية',
+                scientificFamily: 'Urticaceae',
+                phoneticFamily: 'Ur-ti-ca-ce-ae / أُر-تي-كا-سي-إي',
+                plants: [
+                    { id: 'p-23', arabic: 'الحريق', scientific: 'Urtica urens', phonetic: 'Ur-ti-ca u-rens / أُر-تي-كا يو-رينس' }
+                ]
+            },
+            {
+                id: 'fam-6',
+                arabicFamily: 'العائلة الحماضية',
+                scientificFamily: 'Polygonaceae',
+                phoneticFamily: 'Po-ly-go-na-ce-ae / بو-لي-جو-نا-سي-إي',
+                plants: [
+                    { id: 'p-24', arabic: 'الحميض', scientific: 'Rumex dentatus', phonetic: 'Ru-mex den-ta-tus / رو-ميكس دين-تا-تَس' },
+                    { id: 'p-25', arabic: 'ضرس العجوز', scientific: 'Emex spinosa', phonetic: 'E-mex spi-no-sa / إي-ميكس سباي-نو-سا' }
+                ]
+            },
+            {
+                id: 'fam-7',
+                arabicFamily: 'العائلة الخبازية',
+                scientificFamily: 'Malvaceae',
+                phoneticFamily: 'Mal-va-ce-ae / مال-فا-سي-إي',
+                plants: [
+                    { id: 'p-26', arabic: 'القطن', scientific: 'Gossypium sp.', phonetic: 'Gos-sy-pi-um / جو-سي-بي-أَم' },
+                    { id: 'p-27', arabic: 'التيل', scientific: 'Hibiscus cannabinus', phonetic: 'Hi-bis-cus can-na-bi-nus / هاي-بيس-كَس كا-نا-باي-نَس' },
+                    { id: 'p-28', arabic: 'التيل الشيطاني', scientific: 'Hibiscus trionum', phonetic: 'Hi-bis-cus tri-o-num / هاي-بيس-كَس تراي-أو-نَم' },
+                    { id: 'p-29', arabic: 'ملوخية إبليس', scientific: 'Sida alba', phonetic: 'Si-da al-ba / ساي-دا أل-با' },
+                    { id: 'p-30', arabic: 'الخبيزة', scientific: 'Malva parviflora', phonetic: 'Mal-va par-vi-flo-ra / مال-فا بار-في-فلو-را' },
+                    { id: 'p-31', arabic: 'القطن الهندي', scientific: 'Gossypium sp.', phonetic: 'Gos-sy-pi-um / جو-سي-بي-أَم' }
+                ]
+            },
+            {
+                id: 'fam-8',
+                arabicFamily: 'العائلة الخيمية',
+                scientificFamily: 'Apiaceae (Umbelliferae)',
+                phoneticFamily: 'Um-bel-li-fe-rae / أَم-بي-لي-في-ري',
+                plants: [
+                    { id: 'p-32', arabic: 'الخلة', scientific: 'Ammi majus', phonetic: 'Am-mi ma-jus / آ-مي ما-جَس' }
+                ]
+            },
+            {
+                id: 'fam-9',
+                arabicFamily: 'العائلة الربيعية',
+                scientificFamily: 'Primulaceae',
+                phoneticFamily: 'Pri-mu-la-ce-ae / بري-ميو-لا-سي-إي',
+                plants: [
+                    { id: 'p-33', arabic: 'الزغلنت', scientific: 'Anagallis arvensis', phonetic: 'A-na-gal-lis ar-ven-sis / آ-نا-جا-ليس أر-فين-سيس' }
+                ]
+            },
+            {
+                id: 'fam-10',
+                arabicFamily: 'العائلة الرجلية',
+                scientificFamily: 'Portulacaceae',
+                phoneticFamily: 'Por-tu-la-ca-ce-ae / بور-تيو-لا-كا-سي-إي',
+                plants: [
+                    { id: 'p-34', arabic: 'الرجلة', scientific: 'Portulaca oleracea', phonetic: 'Por-tu-la-ca o-le-ra-ce-a / بور-تيو-لا-كا أو-لي-را-سي-آ' }
+                ]
+            },
+            {
+                id: 'fam-11',
+                arabicFamily: 'العائلة الرمرامية',
+                scientificFamily: 'Chenopodiaceae',
+                phoneticFamily: 'Che-no-po-di-a-ce-ae / كي-نو-بو-دي-آ-سي-إي',
+                plants: [
+                    { id: 'p-35', arabic: 'بنجر السكر', scientific: 'Beta vulgaris', phonetic: 'Be-ta vul-ga-ris / بي-تا فُل-جا-ريس' },
+                    { id: 'p-36', arabic: 'الخريزة', scientific: 'Salicornia sp.', phonetic: 'Sa-li-cor-ni-a / سا-لي-كور-ني-آ' },
+                    { id: 'p-37', arabic: 'الزربيح', scientific: 'Chenopodium murale', phonetic: 'Che-no-po-di-um mu-ra-le / كي-نو-بو-دي-أَم ميو-را-لي' },
+                    { id: 'p-38', arabic: 'السلق', scientific: 'Beta vulgaris', phonetic: 'Be-ta vul-ga-ris / بي-تا فُل-جا-ريس' }
+                ]
+            },
+            {
+                id: 'fam-12',
+                arabicFamily: 'العائلة الزيزفونية',
+                scientificFamily: 'Tiliaceae',
+                phoneticFamily: 'Ti-li-a-ce-ae / تي-لي-آ-سي-إي',
+                plants: [
+                    { id: 'p-39', arabic: 'الملوخية الشيطاني', scientific: 'Corchorus olitorius', phonetic: 'Cor-cho-rus o-li-to-ri-us / كور-كو-رَس أو-لي-تو-ري-أَس' }
+                ]
+            },
+            {
+                id: 'fam-13',
+                arabicFamily: 'العائلة السوسبية',
+                scientificFamily: 'Euphorbiaceae',
+                phoneticFamily: 'Eu-phor-bi-a-ce-ae / يو-فور-بي-آ-سي-إي',
+                plants: [
+                    { id: 'p-40', arabic: 'الخروع', english: 'Castor bean', scientific: 'Ricinus communis', phonetic: 'Ri-ci-nus com-mu-nis / ري-سي-نَس كو-ميو-نيس' },
+                    { id: 'p-41', arabic: 'أم اللبن', scientific: 'Euphorbia peplus', phonetic: 'Eu-phor-bi-a pep-lus / يو-فور-بي-آ بيب-لَس' },
+                    { id: 'p-42', arabic: 'لبن الحمار', scientific: 'Euphorbia prunifolia', phonetic: 'Eu-phor-bi-a pru-ni-fo-li-a / يو-فور-بي-آ برو-ني-فو-لي-آ' }
+                ]
+            },
+            {
+                id: 'fam-14',
+                arabicFamily: 'العائلة الصليبية',
+                scientificFamily: 'Brassicaceae (Cruciferae)',
+                phoneticFamily: 'Bras-si-ca-ce-ae / برا-سي-كا-سي-إي',
+                plants: [
+                    { id: 'p-43', arabic: 'الحارة (حب الرشاد)', scientific: 'Lepidium sativum', phonetic: 'Le-pi-di-um sa-ti-vum / لي-بي-دي-أَم سا-تي-فَم' },
+                    { id: 'p-44', arabic: 'الكبر (الخردل البري)', scientific: 'Sinapis arvensis', phonetic: 'Si-na-pis ar-ven-sis / سي-نا-بيس أر-فين-سيس' },
+                    { id: 'p-45', arabic: 'فجل الجمل', scientific: 'Sisymbrium irio', phonetic: 'Si-sym-bri-um i-ri-o / سي-سيم-بري-أَم إي-ري-أو' },
+                    { id: 'p-46', arabic: 'كيس الراعي', scientific: 'Capsella bursa-pastoris', phonetic: 'Cap-sel-la bur-sa-pas-to-ris / كاب-سي-لا بُر-سا-باس-تو-ريس' }
+                ]
+            },
+            {
+                id: 'fam-15',
+                arabicFamily: 'العائلة العليقية',
+                scientificFamily: 'Convolvulaceae',
+                phoneticFamily: 'Con-vol-vu-la-ce-ae / كون-فول-فيو-لا-سي-إي',
+                plants: [
+                    { id: 'p-47', arabic: 'العليق', scientific: 'Convolvulus arvensis', phonetic: 'Con-vol-vu-lus ar-ven-sis / كون-فول-فيو-لَس أر-فين-سيس' },
+                    { id: 'p-48', arabic: 'حامول البرسيم', scientific: 'Cuscuta planiflora', phonetic: 'Cus-cu-ta pla-ni-flo-ra / كَس-كيو-تا بلا-ني-فلو-را' }
+                ]
+            },
+            {
+                id: 'fam-16',
+                arabicFamily: 'العائلة المركبة',
+                scientificFamily: 'Asteraceae (Compositae)',
+                phoneticFamily: 'Com-po-si-tae / كوم-بو-زي-تي',
+                plants: [
+                    { id: 'p-49', arabic: 'الجعضيض', scientific: 'Sonchus oleraceus', phonetic: 'Son-chus o-le-ra-ce-us / سون-كَس أو-لي-را-سي-أَس' },
+                    { id: 'p-50', arabic: 'السريس', scientific: 'Cichorium pumilum', phonetic: 'Ci-cho-ri-um pu-mi-lum / سي-كو-ري-أَم بيو-مي-لَم' },
+                    { id: 'p-51', arabic: 'الشبيط', scientific: 'Xanthium spinosum', phonetic: 'Xan-thi-um spi-no-sum / زان-ثي-أَم سباي-نو-سَم' },
+                    { id: 'p-52', arabic: 'القرطم', scientific: 'Carthamus tinctorius', phonetic: 'Car-tha-mus tinc-to-ri-us / كار-ثا-مَس تينك-تو-ري-أَس' },
+                    { id: 'p-53', arabic: 'عباد الشمس', english: 'Sunflower', scientific: 'Helianthus annuus', phonetic: 'He-li-an-thus an-nu-us / هي-لي-أن-ثَس آ-نيو-أَس' },
+                    { id: 'p-54', arabic: 'البرنوف', scientific: 'Conyza dioscoridis', phonetic: 'Co-ny-za di-os-co-ri-dis / كو-ناي-زا داي-أوس-كو-ري-ديس' }
+                ]
+            },
+            {
+                id: 'fam-17',
+                arabicFamily: 'العائلة عرف الديك',
+                scientificFamily: 'Amaranthaceae',
+                phoneticFamily: 'A-ma-ran-tha-ce-ae / آ-ما-ران-ثا-سي-إي',
+                plants: [
+                    { id: 'p-55', arabic: 'عرف الديك', scientific: 'Amaranthus caudatus', phonetic: 'A-ma-ran-thus cau-da-tus / آ-ما-ران-ثَس كاو-دا-تَس' }
+                ]
+            },
+            {
+                id: 'fam-18',
+                arabicFamily: 'العائلة الحملية',
+                scientificFamily: 'Plantaginaceae',
+                phoneticFamily: 'Plan-ta-gi-na-ce-ae / بلان-تا-جي-نا-سي-إي',
+                plants: [
+                    { id: 'p-56', arabic: 'لسان الحمل الكبير', scientific: 'Plantago major', phonetic: 'Plan-ta-go ma-jor / بلان-تا-جو ما-جور' },
+                    { id: 'p-57', arabic: 'لسان الحمل الصغير', scientific: 'Plantago lanceolata', phonetic: 'Plan-ta-go lan-ce-o-la-ta / بلان-تا-جو لان-سي-أو-لا-تا' }
+                ]
+            },
+            {
+                id: 'fam-19',
+                arabicFamily: 'العائلة البقولية',
+                scientificFamily: 'Fabaceae (Leguminosae)',
+                phoneticFamily: 'Fa-ba-ce-ae / فا-با-سي-إي',
+                plants: [
+                    { id: 'p-58', arabic: 'البرسيم المصري', english: 'Egyptian clover or Berseem', scientific: 'Trifolium alexandrinum', phonetic: 'Tri-fo-li-um a-lex-an-dri-num / تراي-فو-لي-أَم آ-ليكس-آن-دراي-نَم' },
+                    { id: 'p-59', arabic: 'الفول البلدي', english: 'Horse Bean - Broad Bean', scientific: 'Vicia faba', phonetic: 'Vi-ci-a fa-ba / في-سي-آ فا-با' },
+                    { id: 'p-60', arabic: 'الحمص', english: 'Chick Pea', scientific: 'Cicer arietinum', phonetic: 'Ci-cer a-ri-e-ti-num / سي-سير آ-ري-إ-تي-نَم' },
+                    { id: 'p-61', arabic: 'البرسيم الحجازي', scientific: 'Medicago sativa', phonetic: 'Me-di-ca-go sa-ti-va / مي-دي-كا-جو سا-تي-فا' },
+                    { id: 'p-62', arabic: 'الحندقوق (النفل المر)', scientific: 'Melilotus indicus', phonetic: 'Me-li-lo-tus in-di-cus / مي-لي-لو-تَس إن-دي-كَس' },
+                    { id: 'p-63', arabic: 'الدحريج', scientific: 'Vicia monantha', phonetic: 'Vi-ci-a mo-nan-tha / في-سي-آ مو-نان-ثا' },
+                    { id: 'p-64', arabic: 'النفل', scientific: 'Medicago hispida', phonetic: 'Me-di-ca-go his-pi-da / مي-دي-كا-جو هيس-بي-دا' },
+                    { id: 'p-65', arabic: 'فول الصويا', english: 'Soybean or soya bean', scientific: 'Glycine max', phonetic: 'Gly-ci-ne max / جلاي-سي-ني ماكس' },
+                    { id: 'p-66', arabic: 'الفول السوداني', english: 'Peanut or Groundnut', scientific: 'Arachis hypogaea', phonetic: 'A-ra-chis hy-po-gae-a / آ-را-كيس هاي-بو-جي-آ' },
+                    { id: 'p-67', arabic: 'اللبلاب', scientific: 'Dolichos lablab', phonetic: 'Do-li-chos lab-lab / دو-لي-كوس لاب-لاب' },
+                    { id: 'p-68', arabic: 'لوبيا العلف', scientific: 'Vigna sinensis', phonetic: 'Vig-na si-nen-sis / فيج-نا سي-نين-سيس' },
+                    { id: 'p-69', arabic: 'البرسيم الفارسي', scientific: 'Trifolium resupinatum', phonetic: 'Tri-fo-li-um re-su-pi-na-tum / تراي-فو-لي-أَم ري-سو-بي-نا-تَم' },
+                    { id: 'p-72', arabic: 'الحلبة', english: 'Fenugreek', scientific: 'Trigonella foenum-graecum, L.', noAudio: true },
+                    { id: 'p-73', arabic: 'العدس', english: 'Lentil', scientific: 'Lens culinaris, Moench.', noAudio: true },
+                    { id: 'p-74', arabic: 'الترمس', english: 'Lupins, Termis or Egyptian Lupine', scientific: 'Lupinus termis, Forsk.', noAudio: true }
+                ]
+            },
+            {
+                id: 'fam-20',
+                arabicFamily: 'العائلة الكتانية',
+                scientificFamily: 'Linaceae',
+                phoneticFamily: 'Li-na-ce-ae / لي-نا-سي-إي',
+                plants: [
+                    { id: 'p-70', arabic: 'الكتان', english: 'Flax', scientific: 'Linum usitatissimum', phonetic: 'Li-num u-si-ta-tis-si-mum / لي-نَم يو-سي-تا-تيس-سي-مَم' }
+                ]
+            },
+            {
+                id: 'fam-21',
+                arabicFamily: 'العائلة السمسمية',
+                scientificFamily: 'Pedaliaceae',
+                phoneticFamily: 'Pe-da-li-a-ce-ae / بي-دا-لي-آ-سي-إي',
+                plants: [
+                    { id: 'p-71', arabic: 'السمسم', english: 'Sesame', scientific: 'Sesamum indicum', phonetic: 'Se-sa-mum in-di-cum / سي-سا-مَم إن-دي-كَم' }
+                ]
+            }
+        ];
+
+        // خريطة التوقيتات الدقيقة (بالثواني)
+        const LECTURE_TIMESTAMPS = {
+            "fam-1": [1.50, 3.60],
+            "p-1": [3.90, 5.65],
+            "p-2": [6.10, 7.80],
+            "p-3": [8.95, 10.90],
+            "p-4": [12.00, 13.45],
+            "p-5": [15.10, 16.95],
+            "p-6": [18.65, 20.55],
+            "p-7": [22.00, 23.75],
+            "p-8": [25.00, 27.20],
+            "p-9": [28.60, 30.80],
+            "p-10": [32.10, 34.25],
+            "p-11": [35.40, 37.65],
+            "p-12": [38.75, 40.85],
+            "p-13": [42.10, 44.15],
+            "p-14": [45.30, 47.60],
+            "p-15": [52.60, 54.95],
+            "fam-2": [56.50, 59.80],
+            "p-16": [60.50, 62.55],
+            "fam-3": [63.20, 65.50],
+            "p-17": [65.90, 68.30],
+            "p-18": [75.40, 77.35],
+            "fam-4": [78.80, 82.50],
+            "p-19": [84.00, 85.85],
+            "p-20": [87.15, 89.50],
+            "p-21": [91.10, 92.90],
+            "p-22": [93.80, 95.75],
+            "fam-5": [98.00, 101.50],
+            "p-23": [102.30, 104.20],
+            "fam-6": [105.50, 109.00],
+            "p-24": [109.70, 111.75],
+            "p-25": [112.90, 114.80],
+            "fam-7": [116.00, 119.10],
+            "p-26": [119.65, 121.50],
+            "p-27": [122.15, 124.25],
+            "p-28": [125.45, 127.45],
+            "p-29": [129.60, 131.05],
+            "p-30": [132.25, 134.15],
+            "p-31": [135.20, 136.90],
+            "fam-8": [137.50, 140.10],
+            "p-32": [140.60, 142.25],
+            "fam-9": [143.00, 144.40],
+            "p-33": [144.65, 146.90],
+            "fam-10": [148.00, 154.50],
+            "p-34": [155.10, 157.45],
+            "fam-11": [158.50, 162.00],
+            "p-35": [162.50, 164.25],
+            "p-36": [167.75, 169.45],
+            "p-37": [170.15, 172.05],
+            "p-38": [172.80, 174.50],
+            "fam-12": [175.50, 178.20],
+            "p-39": [178.70, 180.85],
+            "fam-13": [183.50, 186.80],
+            "p-40": [187.35, 189.25],
+            "p-41": [189.90, 191.80],
+            "p-42": [192.60, 194.65],
+            "fam-14": [194.80, 195.40],
+            "p-43": [195.50, 197.35],
+            "p-44": [197.75, 199.70],
+            "p-45": [200.50, 202.40],
+            "p-46": [203.10, 205.25],
+            "fam-15": [206.00, 208.80],
+            "p-47": [209.25, 211.70],
+            "p-48": [213.10, 215.20],
+            "fam-16": [216.00, 218.40],
+            "p-49": [218.80, 220.80],
+            "p-50": [222.15, 224.10],
+            "p-51": [224.70, 226.90],
+            "p-52": [227.75, 230.10],
+            "p-53": [230.90, 232.90],
+            "p-54": [234.15, 237.00],
+            "fam-17": [238.00, 241.80],
+            "p-55": [242.35, 244.40],
+            "fam-18": [245.50, 249.20],
+            "p-56": [249.75, 251.50],
+            "p-57": [252.75, 254.85],
+            "fam-19": [256.00, 259.00],
+            "p-58": [259.45, 261.60],
+            "p-59": [262.40, 264.00],
+            "p-60": [264.50, 266.30],
+            "p-61": [267.35, 269.15],
+            "p-62": [271.30, 273.30],
+            "p-63": [274.10, 275.95],
+            "p-64": [276.50, 278.70],
+            "p-65": [279.55, 281.35],
+            "p-66": [282.30, 284.20],
+            "p-67": [284.80, 286.85],
+            "p-68": [287.60, 289.45],
+            "p-69": [290.50, 292.85],
+            "fam-20": [293.50, 296.10],
+            "p-70": [296.60, 298.80],
+            "fam-21": [299.50, 303.10],
+            "p-71": [303.60, 305.50]
+        };
+
+        // الصوتيات المدمجة مباشرة داخل الصفحة (تُملأ تلقائياً عند التصدير)
+        const EMBEDDED_AUDIO_DATA = {};
+
+        // رابط ملف الصوتيات المضغوط (ZIP) للتحميل التلقائي للطلاب
+        let DEFAULT_REMOTE_ZIP_URL = "";
+
+        // النباتات الموجودة في ملف عروض مادة إنتاج المحاصيل الحقلية (مفعلة تلقائياً في المفضلة)
+        const DEFAULT_FAVORITE_IDS = [
+            'p-5',  // الذرة الرفيعة
+            'p-2',  // الشعير
+            'p-6',  // قصب السكر
+            'p-4',  // الذرة الشامية
+            'p-3',  // الأرز
+            'p-1',  // القمح
+            'p-11', // الدنيبة
+            'p-8',  // أبو ركبة
+            'p-72', // الحلبة
+            'p-73', // العدس
+            'p-74', // الترمس
+            'p-60', // الحمص
+            'p-66', // الفول السوداني
+            'p-50', // السريس
+            'p-49', // الجعضيض
+            'p-65', // فول الصويا
+            'p-47', // العليق
+            'p-34', // الرجلة
+            'p-48', // حامول البرسيم
+            'p-41', // أم اللبن
+            'p-70', // الكتان
+            'p-23', // الحريق
+            'p-19', // السعد الطويل
+            'p-20', // السعد القصير
+            'p-21', // السمار الحلو
+            'p-39', // الملوخية الشيطاني
+            'p-40', // الخروع
+            'p-37', // الزربيح
+            'p-55', // عرف الديك
+            'p-38', // السلق
+            'p-58', // البرسيم المصري
+            'p-16', // هالوك الفول
+            'p-53', // عباد الشمس
+            'p-33', // الزغلنت
+            'p-59', // الفول البلدي
+            'p-71', // السمسم
+            'p-30', // الخبيزة
+            'p-18'  // عنب الديب
+        ];
+
+        // استعادة التوقيتات والرابط والمفضلة المحفوظة
+        let savedFavoritesList = [...DEFAULT_FAVORITE_IDS];
+        try {
+            const savedTs = safeStorage.get('botanical-custom-timestamps');
+            if (savedTs) {
+                Object.assign(LECTURE_TIMESTAMPS, JSON.parse(savedTs));
+            }
+            const savedUrl = safeStorage.get('botanical-remote-zip-url');
+            if (savedUrl && !DEFAULT_REMOTE_ZIP_URL) {
+                DEFAULT_REMOTE_ZIP_URL = savedUrl;
+            }
+            const savedFavs = safeStorage.get('botanical-favorites');
+            if (savedFavs) {
+                const parsedFavs = JSON.parse(savedFavs);
+                if (Array.isArray(parsedFavs)) {
+                    savedFavoritesList = Array.from(new Set([...DEFAULT_FAVORITE_IDS, ...parsedFavs]));
+                }
+            }
+        } catch (e) {}
+
+        // حالة التطبيق
+        const state = {
+            selectedFamily: 'all',
+            searchQuery: '',
+            speechRate: 1.0,
+            volumeBoost: 3.0,
+            quizMode: false,
+            revealedIds: new Set(),
+            favoriteIds: new Set(savedFavoritesList),
+            speakingId: null,
+            autoPlaying: false,
+            autoPlayQueue: [],
+            autoPlayIndex: 0,
+            activeAudio: null,
+            masterAudioBuffer: null,
+            audioCtx: null,
+            gainNode: null,
+            compressorNode: null,
+            importedZipBlobs: {},
+            bundledAudioBasePath: null,
+            studioSelectedId: 'p-1',
+            studioSecretClicks: 0,
+            studioClickTimer: null
+        };
+// ... existing code ... -->
+        // تشغيل مقطع صوتي جاهز ومقصوص مسبقاً (p-1.wav / fam-1.wav) مع تضخيم الصوت الرقمي
+        function playDirectAudioUrl(url, id, onEndedCallback) {
+            if (state.activeAudio) {
+                state.activeAudio.pause();
+                state.activeAudio = null;
+            }
+            const audio = new Audio(url);
+            audio.crossOrigin = 'anonymous';
+            audio.playbackRate = state.speechRate;
+            state.activeAudio = audio;
+            setActiveCard(id);
+
+            // ربط الصوت بمضخم Web Audio API لرفع الصوت حتى 3 أضعاف بوضوح تام
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    if (!state.audioCtx) {
+                        state.audioCtx = new AudioContextClass();
+                        state.gainNode = state.audioCtx.createGain();
+                        state.compressorNode = state.audioCtx.createDynamicsCompressor();
+                        state.compressorNode.threshold.value = -12;
+                        state.compressorNode.knee.value = 18;
+                        state.compressorNode.ratio.value = 6;
+                        state.compressorNode.attack.value = 0.005;
+                        state.compressorNode.release.value = 0.15;
+                        state.gainNode.connect(state.compressorNode);
+                        state.compressorNode.connect(state.audioCtx.destination);
+                    }
+                    if (state.audioCtx.state === 'suspended') {
+                        state.audioCtx.resume();
+                    }
+                    state.gainNode.gain.value = state.volumeBoost;
+                    const source = state.audioCtx.createMediaElementSource(audio);
+                    source.connect(state.gainNode);
+                }
+            } catch (e) {}
+
+            audio.onended = () => {
+                setActiveCard(null);
+                if (onEndedCallback) onEndedCallback();
+            };
+            audio.onerror = () => {
+                setActiveCard(null);
+                if (onEndedCallback) onEndedCallback();
+            };
+            audio.play().catch(() => {
+                setActiveCard(null);
+                if (onEndedCallback) onEndedCallback();
+            });
+        }
+
+        // عناصر الواجهة الرئيسية
+        const catalogContainer = document.getElementById('catalogContainer');
+        const filterChipsContainer = document.getElementById('filterChipsContainer');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const emptyState = document.getElementById('emptyState');
+        const toastContainer = document.getElementById('toastContainer');
+
+        // عرض التنبيهات
+        function showToast(msg) {
+            if (!toastContainer) return;
+            const el = document.createElement('div');
+            el.className = 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-4 py-2.5 rounded-2xl text-xs font-bold shadow-lg transition-all duration-300';
+            el.textContent = msg;
+            toastContainer.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 2400);
+        }
+
+        // البحث عن عنصر (عائلة أو نبات) بواسطة المعرّف
+        function findItemById(id) {
+            for (const fam of BOTANICAL_DATA) {
+                if (fam.id === id) return fam;
+                const plant = fam.plants.find(p => p.id === id);
+                if (plant) return plant;
+            }
+            return null;
+        }
+
+        // تمييز البطاقة النشطة أثناء النطق
+        function setActiveCard(id) {
+            state.speakingId = id;
+            document.querySelectorAll('[data-speak-id]').forEach(el => {
+                const isMatch = el.getAttribute('data-speak-id') === id;
+                el.classList.toggle('ring-2', isMatch);
+                el.classList.toggle('ring-emerald-500', isMatch);
+                const wave = el.querySelector('.sound-wave');
+                if (wave) wave.classList.toggle('hidden', !isMatch);
+            });
+        }
+
+        // نطق نص لاتيني عبر متصفح الويب كبديل احتياطي عند عدم توفر ملف صوتي
+        function fallbackSpeechSynthesis(text, id, onEnded) {
+            if (!('speechSynthesis' in window)) {
+                setActiveCard(null);
+                if (onEnded) onEnded();
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const cleanText = String(text || '').replace(/\s*\(.*?\)/g, '').replace(/\bsp\.?\b/gi, 'species').trim();
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            utter.lang = 'it-IT';
+            utter.rate = state.speechRate * 0.92;
+            setActiveCard(id);
+            utter.onend = () => {
+                setActiveCard(null);
+                if (onEnded) onEnded();
+            };
+            utter.onerror = () => {
+                setActiveCard(null);
+                if (onEnded) onEnded();
+            };
+            window.speechSynthesis.speak(utter);
+        }
+
+        // تشغيل المقطع الصوتي من ملف التسجيل الرئيسي إذا تم استيراده
+        function playFromMasterBuffer(id, onEnded) {
+            const range = LECTURE_TIMESTAMPS[id];
+            if (!state.masterAudioBuffer || !range) return false;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!state.audioCtx) {
+                    state.audioCtx = new AudioContextClass();
+                    state.gainNode = state.audioCtx.createGain();
+                    state.gainNode.connect(state.audioCtx.destination);
+                }
+                if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+                state.gainNode.gain.value = state.volumeBoost;
+
+                const src = state.audioCtx.createBufferSource();
+                src.buffer = state.masterAudioBuffer;
+                src.playbackRate.value = state.speechRate;
+                src.connect(state.gainNode);
+                const [startSec, endSec] = range;
+                const dur = Math.max(0.1, endSec - startSec);
+                setActiveCard(id);
+                src.onended = () => {
+                    setActiveCard(null);
+                    if (onEnded) onEnded();
+                };
+                src.start(0, startSec, dur);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // نطق العائلة أو النبات
+        function speakItem(id, text, onEnded) {
+            const item = findItemById(id);
+            if (item && item.noAudio) {
+                showToast('هذا النبات مضاف بالاسم العلمي والإنجليزي بدون نطق صوتي');
+                if (onEnded) onEnded();
+                return;
+            }
+
+            if (EMBEDDED_AUDIO_DATA[id]) {
+                playDirectAudioUrl(EMBEDDED_AUDIO_DATA[id], id, onEnded);
+                return;
+            }
+            if (state.importedZipBlobs[id]) {
+                playDirectAudioUrl(state.importedZipBlobs[id], id, onEnded);
+                return;
+            }
+            if (playFromMasterBuffer(id, onEnded)) {
+                return;
+            }
+            if (state.bundledAudioBasePath !== null) {
+                const url = `${state.bundledAudioBasePath}${id}.wav`;
+                playDirectAudioUrl(url, id, onEnded);
+                return;
+            }
+            fallbackSpeechSynthesis(text, id, onEnded);
+        }
+
+        // إضافة أو إزالة نبات من المفضلة
+        function toggleFavorite(plantId) {
+            if (state.favoriteIds.has(plantId)) {
+                state.favoriteIds.delete(plantId);
+                showToast('تمت الإزالة من المفضلة');
+            } else {
+                state.favoriteIds.add(plantId);
+                showToast('تمت الإضافة إلى المفضلة ⭐');
+            }
+            safeStorage.set('botanical-favorites', JSON.stringify(Array.from(state.favoriteIds)));
+            renderFilterChips();
+            renderCatalog();
+        }
+
+        // رسم أزرار تصفية العائلات
+        function renderFilterChips() {
+            if (!filterChipsContainer) return;
+            const chips = [
+                { id: 'all', label: 'الكل' },
+                { id: 'favorites', label: `⭐ المفضلة (${state.favoriteIds.size})` },
+                ...BOTANICAL_DATA.map(f => ({ id: f.id, label: f.arabicFamily }))
+            ];
+
+            filterChipsContainer.innerHTML = chips.map(chip => {
+                const active = state.selectedFamily === chip.id;
+                const isFavChip = chip.id === 'favorites';
+                const activeClass = active
+                    ? (isFavChip ? 'bg-amber-500 text-white shadow-xs' : 'bg-emerald-600 text-white shadow-xs')
+                    : (isFavChip
+                        ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700');
+                return `
+                    <button type="button" data-filter-id="${chip.id}" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${activeClass}">
+                        ${chip.label}
+                    </button>
+                `;
+            }).join('');
+
+            filterChipsContainer.querySelectorAll('[data-filter-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.selectedFamily = btn.getAttribute('data-filter-id');
+                    renderFilterChips();
+                    renderCatalog();
+                });
+            });
+        }
+
+        // رسم البطاقات والعائلات
+        function renderCatalog() {
+            if (!catalogContainer) return;
+            const q = state.searchQuery.trim().toLowerCase();
+            const isFavFilter = state.selectedFamily === 'favorites';
+
+            const filteredFamilies = BOTANICAL_DATA
+                .filter(fam => state.selectedFamily === 'all' || isFavFilter || fam.id === state.selectedFamily)
+                .map(fam => {
+                    const familyMatches = q && (
+                        fam.arabicFamily.toLowerCase().includes(q) ||
+                        fam.scientificFamily.toLowerCase().includes(q)
+                    );
+
+                    const plants = fam.plants.filter(p => {
+                        if (isFavFilter && !state.favoriteIds.has(p.id)) return false;
+                        if (!q || familyMatches) return true;
+                        return (
+                            p.arabic.toLowerCase().includes(q) ||
+                            p.scientific.toLowerCase().includes(q) ||
+                            (p.english && p.english.toLowerCase().includes(q))
+                        );
+                    });
+
+                    return { ...fam, plants };
+                })
+                .filter(fam => fam.plants.length > 0);
+
+            if (filteredFamilies.length === 0) {
+                catalogContainer.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+            if (emptyState) emptyState.classList.add('hidden');
+
+            catalogContainer.innerHTML = filteredFamilies.map(fam => {
+                const plantsHtml = fam.plants.map(plant => {
+                    const isFav = state.favoriteIds.has(plant.id);
+                    const isHiddenInQuiz = state.quizMode && !state.revealedIds.has(plant.id);
+                    const hasNoAudio = Boolean(plant.noAudio);
+
+                    return `
+                        <div data-speak-id="${plant.id}" data-speak-text="${plant.scientific}" role="button" tabindex="0"
+                            class="plant-card group relative bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-2xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">${plant.arabic}</h3>
+                                    ${plant.english ? `<p class="latin-text text-xs font-semibold text-sky-700 dark:text-sky-400 mt-0.5">${plant.english}</p>` : ''}
+                                </div>
+
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <!-- موجة الصوت المتحركة -->
+                                    <div class="sound-wave hidden flex items-end gap-0.5 h-3.5 px-1">
+                                        <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
+                                        <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
+                                        <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
+                                    </div>
+
+                                    <!-- أيقونة الصوت أو بدون نطق -->
+                                    ${hasNoAudio
+                                        ? `<span title="بدون نطق صوتي" class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-bold">بدون نطق</span>`
+                                        : `<span class="w-7 h-7 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs group-hover:bg-emerald-600 group-hover:text-white transition">🔊</span>`
+                                    }
+
+                                    <!-- زر المفضلة ⭐ -->
+                                    <button type="button" data-fav-id="${plant.id}" title="${isFav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}"
+                                        class="fav-btn w-7 h-7 rounded-xl flex items-center justify-center transition ${isFav ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-amber-500'}">
+                                        <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="pt-1 border-t border-slate-100 dark:border-slate-800/80">
+                                ${isHiddenInQuiz ? `
+                                    <button type="button" data-reveal-id="${plant.id}" class="reveal-btn w-full py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition">
+                                        👁️ إظهار الاسم العلمي
+                                    </button>
+                                ` : `
+                                    <p class="latin-text text-sm font-bold italic text-emerald-700 dark:text-emerald-400">${plant.scientific}</p>
+                                    ${plant.phonetic ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${plant.phonetic}</p>` : ''}
+                                `}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <section class="space-y-3">
+                        <div data-speak-id="${fam.id}" data-speak-text="${fam.scientificFamily}" role="button" tabindex="0"
+                            class="family-header flex items-center justify-between gap-3 bg-white dark:bg-slate-900 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-400 cursor-pointer shadow-2xs transition">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${fam.arabicFamily}</h2>
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">${fam.plants.length}</span>
+                                </div>
+                                <p class="latin-text text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">${fam.scientificFamily}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="sound-wave hidden flex items-end gap-0.5 h-4 px-1">
+                                    <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
+                                    <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
+                                    <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
+                                </div>
+                                <span class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm">🔊</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            ${plantsHtml}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            // ربط أحداث النقر على العائلات والبطاقات
+            catalogContainer.querySelectorAll('[data-speak-id]').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    if (e.target.closest('.fav-btn') || e.target.closest('.reveal-btn')) return;
+                    const id = el.getAttribute('data-speak-id');
+                    const text = el.getAttribute('data-speak-text');
+                    speakItem(id, text);
+                });
+            });
+
+            // ربط أزرار المفضلة
+            catalogContainer.querySelectorAll('.fav-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleFavorite(btn.getAttribute('data-fav-id'));
+                });
+            });
+
+            // ربط أزرار الإظهار في وضع الاختبار
+            catalogContainer.querySelectorAll('.reveal-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state.revealedIds.add(btn.getAttribute('data-reveal-id'));
+                    renderCatalog();
+                });
+            });
+        }
+
+        // التشغيل المتتالي
+        function stopAutoPlay() {
+            state.autoPlaying = false;
+            if (state.activeAudio) {
+                state.activeAudio.pause();
+                state.activeAudio = null;
+            }
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            setActiveCard(null);
+            const icon = document.getElementById('autoPlayIcon');
+            const text = document.getElementById('autoPlayText');
+            if (icon) icon.textContent = '▶';
+            if (text) text.textContent = 'تشغيل متتالي';
+        }
+
+        function playNextInQueue() {
+            if (!state.autoPlaying || state.autoPlayIndex >= state.autoPlayQueue.length) {
+                stopAutoPlay();
+                return;
+            }
+            const current = state.autoPlayQueue[state.autoPlayIndex++];
+            speakItem(current.id, current.text, () => {
+                if (state.autoPlaying) {
+                    setTimeout(playNextInQueue, 350);
+                }
+            });
+        }
+
+        function startAutoPlay() {
+            const visibleCards = Array.from(catalogContainer.querySelectorAll('[data-speak-id]'));
+            state.autoPlayQueue = visibleCards
+                .map(el => ({
+                    id: el.getAttribute('data-speak-id'),
+                    text: el.getAttribute('data-speak-text')
+                }))
+                .filter(item => {
+                    const obj = findItemById(item.id);
+                    return !(obj && obj.noAudio);
+                });
+
+            if (state.autoPlayQueue.length === 0) {
+                showToast('لا توجد عناصر صوتية للتشغيل');
+                return;
+            }
+            state.autoPlaying = true;
+            state.autoPlayIndex = 0;
+            const icon = document.getElementById('autoPlayIcon');
+            const text = document.getElementById('autoPlayText');
+            if (icon) icon.textContent = '⏹';
+            if (text) text.textContent = 'إيقاف';
+            playNextInQueue();
+        }
+
+        // اكتشاف مجلد الصوتيات المرفق تلقائياً (إن وجد بجوار الملف أو داخل audio/)
+        async function detectBundledAudio() {
+            for (const base of ['./', 'audio/']) {
+                try {
+                    const res = await fetch(`${base}p-1.wav`, { method: 'HEAD' });
+                    if (res.ok) {
+                        state.bundledAudioBasePath = base;
+                        return;
+                    }
+                } catch (e) {}
+            }
+        }
+
+        // تهيئة التطبيق عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            // استعادة الوضع الليلي
+            if (safeStorage.get('botanical-theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+
+            // البحث
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    state.searchQuery = searchInput.value;
+                    if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+                    renderCatalog();
+                });
+            }
+            if (clearSearchBtn) {
+                clearSearchBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    state.searchQuery = '';
+                    clearSearchBtn.classList.add('hidden');
+                    renderCatalog();
+                });
+            }
+
+            // التشغيل المتتالي
+            const autoPlayBtn = document.getElementById('autoPlayBtn');
+            if (autoPlayBtn) {
+                autoPlayBtn.addEventListener('click', () => {
+                    if (state.autoPlaying) stopAutoPlay();
+                    else startAutoPlay();
+                });
+            }
+
+            // سرعة النطق
+            const speedToggleBtn = document.getElementById('speedToggleBtn');
+            if (speedToggleBtn) {
+                const rates = [1.0, 0.85, 0.75, 1.15];
+                let rateIdx = 0;
+                speedToggleBtn.addEventListener('click', () => {
+                    rateIdx = (rateIdx + 1) % rates.length;
+                    state.speechRate = rates[rateIdx];
+                    speedToggleBtn.textContent = `${state.speechRate.toFixed(2).replace(/\.00$/, '.0')}x`;
+                    showToast(`سرعة النطق: ${speedToggleBtn.textContent}`);
+                });
+            }
+
+            // تضخيم مستوى الصوت (300% / 400% / 100%)
+            const volumeBoostBtn = document.getElementById('volumeBoostBtn');
+            if (volumeBoostBtn) {
+                const boosts = [3.0, 4.0, 1.0];
+                let boostIdx = 0;
+                volumeBoostBtn.addEventListener('click', () => {
+                    boostIdx = (boostIdx + 1) % boosts.length;
+                    state.volumeBoost = boosts[boostIdx];
+                    if (state.gainNode) state.gainNode.gain.value = state.volumeBoost;
+                    volumeBoostBtn.textContent = `🔊 ${Math.round(state.volumeBoost * 100)}%`;
+                    showToast(`مستوى تضخيم الصوت: ${Math.round(state.volumeBoost * 100)}%`);
+                });
+            }
+
+            // وضع الاختبار
+            const quizToggleBtn = document.getElementById('quizToggleBtn');
+            if (quizToggleBtn) {
+                quizToggleBtn.addEventListener('click', () => {
+                    state.quizMode = !state.quizMode;
+                    state.revealedIds.clear();
+                    quizToggleBtn.classList.toggle('bg-amber-500', state.quizMode);
+                    quizToggleBtn.classList.toggle('text-white', state.quizMode);
+                    renderCatalog();
+                    showToast(state.quizMode ? 'تم تفعيل وضع الاختبار' : 'تم إيقاف وضع الاختبار');
+                });
+            }
+
+            // تبديل المظهر (ليلي / نهاري)
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    const isDark = document.documentElement.classList.toggle('dark');
+                    safeStorage.set('botanical-theme', isDark ? 'dark' : 'light');
+                });
+            }
+
+            // استوديو المطور السري (5 ضغطات على أيقونة الكتاب)
+            const secretStudioTrigger = document.getElementById('secretStudioTrigger');
+            const devStudioModal = document.getElementById('devStudioModal');
+            const closeDevStudioBtn = document.getElementById('closeDevStudioBtn');
+            if (secretStudioTrigger && devStudioModal) {
+                secretStudioTrigger.addEventListener('click', () => {
+                    state.studioSecretClicks++;
+                    clearTimeout(state.studioClickTimer);
+                    state.studioClickTimer = setTimeout(() => { state.studioSecretClicks = 0; }, 1200);
+                    if (state.studioSecretClicks >= 5) {
+                        state.studioSecretClicks = 0;
+                        devStudioModal.classList.remove('hidden');
+                    }
+                });
+            }
+            if (closeDevStudioBtn && devStudioModal) {
+                closeDevStudioBtn.addEventListener('click', () => devStudioModal.classList.add('hidden'));
+            }
+
+            // استيراد حزمة الصوتيات ZIP من الزر العلوي أو الاستوديو
+            async function handleZipUpload(file) {
+                if (!file || typeof JSZip === 'undefined') return;
+                try {
+                    const zip = await JSZip.loadAsync(file);
+                    let count = 0;
+                    for (const [filename, entry] of Object.entries(zip.files)) {
+                        if (entry.dir) continue;
+                        const match = filename.match(/((?:fam|p)-\d+)\.(wav|mp3|m4a|ogg)$/i);
+                        if (match) {
+                            const id = match[1];
+                            const blob = await entry.async('blob');
+                            state.importedZipBlobs[id] = URL.createObjectURL(blob);
+                            state.importedZipRawBlobs = state.importedZipRawBlobs || {};
+                            state.importedZipRawBlobs[id] = { blob, ext: match[2].toLowerCase() };
+                            count++;
+                        }
+                    }
+                    const statusEl = document.getElementById('studioAudioStatus');
+                    if (statusEl) statusEl.textContent = `تم تحميل ${count} مقطع صوتي بنجاح وجاهز للتصدير`;
+                    const dlOfflineBtn = document.getElementById('publicDownloadOfflineBtn');
+                    if (dlOfflineBtn && count > 0) dlOfflineBtn.classList.remove('hidden');
+                    showToast(`تم تحميل ${count} مقطع صوتي بنجاح!`);
+                } catch (err) {
+                    showToast('تعذر قراءة ملف ZIP');
+                }
+            }
+
+            const publicZipBundleInput = document.getElementById('publicZipBundleInput');
+            if (publicZipBundleInput) {
+                publicZipBundleInput.addEventListener('change', (e) => handleZipUpload(e.target.files[0]));
+            }
+            const studioZipBundleInput = document.getElementById('studioZipBundleInput');
+            if (studioZipBundleInput) {
+                studioZipBundleInput.addEventListener('change', (e) => handleZipUpload(e.target.files[0]));
+            }
+
+            // استيراد ملف التسجيل الصوتي الأصلي (M4A/MP3/WAV) وتقطيعه
+            const studioMasterFileInput = document.getElementById('studioMasterFileInput');
+            if (studioMasterFileInput) {
+                studioMasterFileInput.addEventListener('change', async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    try {
+                        showToast('جاري فك تشفير الملف الصوتي...');
+                        const arrayBuf = await file.arrayBuffer();
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (!state.audioCtx) state.audioCtx = new AudioContextClass();
+                        state.masterAudioBuffer = await state.audioCtx.decodeAudioData(arrayBuf);
+                        const statusEl = document.getElementById('studioAudioStatus');
+                        if (statusEl) statusEl.textContent = `تم تحميل التسجيل الأصلي (${state.masterAudioBuffer.duration.toFixed(1)} ثانية)`;
+                        showToast('تم تحميل التسجيل الأصلي بنجاح!');
+                    } catch (err) {
+                        showToast('تعذر قراءة الملف الصوتي');
+                    }
+                });
+            }
+
+            // تحويل AudioBuffer إلى Blob بصيغة WAV
+            function audioBufferToWavBlob(buffer, startSec, endSec) {
+                const sampleRate = buffer.sampleRate;
+                const startSample = Math.max(0, Math.floor(startSec * sampleRate));
+                const endSample = Math.min(buffer.length, Math.floor(endSec * sampleRate));
+                const length = Math.max(1, endSample - startSample);
+                const wavBuffer = new ArrayBuffer(44 + length * 2);
+                const view = new DataView(wavBuffer);
+                const writeStr = (offset, str) => {
+                    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+                };
+                writeStr(0, 'RIFF');
+                view.setUint32(4, 36 + length * 2, true);
+                writeStr(8, 'WAVE');
+                writeStr(12, 'fmt ');
+                view.setUint32(16, 16, true);
+                view.setUint16(20, 1, true);
+                view.setUint16(22, 1, true);
+                view.setUint32(24, sampleRate, true);
+                view.setUint32(28, sampleRate * 2, true);
+                view.setUint16(32, 2, true);
+                view.setUint16(34, 16, true);
+                writeStr(36, 'data');
+                view.setUint32(40, length * 2, true);
+
+                const channelData = buffer.getChannelData(0);
+                let offset = 44;
+                for (let i = 0; i < length; i++) {
+                    const s = Math.max(-1, Math.min(1, channelData[startSample + i] || 0));
+                    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+                    offset += 2;
+                }
+                return new Blob([wavBuffer], { type: 'audio/wav' });
+            }
+
+            // تحويل Blob إلى Data URL (Base64)
+            function blobToDataUrl(blob) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(blob);
+                });
+            }
+
+            // تجميع خريطة الصوتيات المتاحة حالياً بصيغة Base64
+            async function collectEmbeddedAudioMap() {
+                const map = { ...EMBEDDED_AUDIO_DATA };
+                if (state.importedZipRawBlobs) {
+                    for (const [id, entry] of Object.entries(state.importedZipRawBlobs)) {
+                        map[id] = await blobToDataUrl(entry.blob);
+                    }
+                } else if (state.masterAudioBuffer) {
+                    for (const [id, [s, e]] of Object.entries(LECTURE_TIMESTAMPS)) {
+                        const wavBlob = audioBufferToWavBlob(state.masterAudioBuffer, s, e);
+                        map[id] = await blobToDataUrl(wavBlob);
+                    }
+                } else if (state.bundledAudioBasePath !== null) {
+                    const allIds = BOTANICAL_DATA.flatMap(f => [f.id, ...f.plants.filter(p => !p.noAudio).map(p => p.id)]);
+                    for (const id of allIds) {
+                        try {
+                            const res = await fetch(`${state.bundledAudioBasePath}${id}.wav`);
+                            if (res.ok) {
+                                const blob = await res.blob();
+                                map[id] = await blobToDataUrl(blob);
+                            }
+                        } catch (e) {}
+                    }
+                }
+                return map;
+            }
+
+            // بناء كود HTML الكامل المدمج بالصوتيات والتوقيتات
+            async function buildStandaloneHtmlString() {
+                const audioMap = await collectEmbeddedAudioMap();
+                let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+                // إغلاق نافذة المطور في النسخة المصدرة وتنظيف العناصر المرسومة ديناميكياً
+                html = html.replace(
+                    /(<div id="devStudioModal"[^>]*class=")[^"]*(")/,
+                    '$1hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto$2'
+                );
+                html = html.replace(/<div id="filterChipsContainer"[^>]*>[\s\S]*?<\/div>/, '<div id="filterChipsContainer" class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>');
+                html = html.replace(/<div id="catalogContainer"[^>]*>[\s\S]*?<\/div>\s*(?=<!-- حالة عدم وجود نتائج -->)/, '<div id="catalogContainer" class="space-y-8"></div>\n\n        ');
+                html = html.replace(/<div id="toastContainer"[^>]*>[\s\S]*?<\/div>/, '<div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>');
+
+                // حقن الصوتيات المدمجة والتوقيتات المحدثة
+                html = html.replace(
+                    /const EMBEDDED_AUDIO_DATA = \{[\s\S]*?\};/,
+                    `const EMBEDDED_AUDIO_DATA = ${JSON.stringify(audioMap)};`
+                );
+                html = html.replace(
+                    /const LECTURE_TIMESTAMPS = \{[\s\S]*?\};/,
+                    `const LECTURE_TIMESTAMPS = ${JSON.stringify(LECTURE_TIMESTAMPS, null, 4)};`
+                );
+                return { html, audioCount: Object.keys(audioMap).length };
+            }
+
+            // تنفيذ تنزيل ملف HTML
+            async function triggerHtmlDownload() {
+                try {
+                    showToast('جاري تجهيز ملف HTML الكامل...');
+                    const { html, audioCount } = await buildStandaloneHtmlString();
+                    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'index.html';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 2000);
+                    showToast(audioCount > 0
+                        ? `تم تصدير index.html مدمجاً بـ ${audioCount} مقطع صوتي!`
+                        : 'تم تصدير ملف index.html بنجاح!');
+                } catch (err) {
+                    showToast('حدث خطأ أثناء تصدير ملف HTML');
+                }
+            }
+
+            // ربط أزرار التصدير والنسخ
+            const exportSingleHtmlBtn = document.getElementById('exportSingleHtmlBtn');
+            if (exportSingleHtmlBtn) {
+                exportSingleHtmlBtn.addEventListener('click', triggerHtmlDownload);
+            }
+
+            const publicDownloadOfflineBtn = document.getElementById('publicDownloadOfflineBtn');
+            if (publicDownloadOfflineBtn) {
+                publicDownloadOfflineBtn.addEventListener('click', triggerHtmlDownload);
+            }
+
+            const copySingleHtmlBtn = document.getElementById('copySingleHtmlBtn');
+            if (copySingleHtmlBtn) {
+                copySingleHtmlBtn.addEventListener('click', async () => {
+                    try {
+                        showToast('جاري نسخ كود HTML...');
+                        const { html } = await buildStandaloneHtmlString();
+                        await navigator.clipboard.writeText(html);
+                        showToast('تم نسخ كود HTML الكامل إلى الحافظة بنجاح!');
+                    } catch (err) {
+                        showToast('تعذر النسخ التلقائي، استخدم زر التصدير كملف');
+                    }
+                });
+            }
+
+            const exportWebBundleBtn = document.getElementById('exportWebBundleBtn');
+            if (exportWebBundleBtn) {
+                exportWebBundleBtn.addEventListener('click', async () => {
+                    if (typeof JSZip === 'undefined') {
+                        showToast('مكتبة الضغط غير متوفرة');
+                        return;
+                    }
+                    try {
+                        showToast('جاري ضغط حزمة الموقع والصوتيات...');
+                        const zip = new JSZip();
+                        const { html } = await buildStandaloneHtmlString();
+                        zip.file('index.html', html);
+                        if (state.importedZipRawBlobs) {
+                            for (const [id, entry] of Object.entries(state.importedZipRawBlobs)) {
+                                zip.file(`${id}.${entry.ext || 'wav'}`, entry.blob);
+                            }
+                        } else if (state.masterAudioBuffer) {
+                            for (const [id, [s, e]] of Object.entries(LECTURE_TIMESTAMPS)) {
+                                zip.file(`${id}.wav`, audioBufferToWavBlob(state.masterAudioBuffer, s, e));
+                            }
+                        }
+                        const zipBlob = await zip.generateAsync({ type: 'blob' });
+                        const url = URL.createObjectURL(zipBlob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'latin-flora-site.zip';
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        setTimeout(() => URL.revokeObjectURL(url), 2000);
+                        showToast('تم تصدير حزمة الموقع (ZIP) بنجاح!');
+                    } catch (err) {
+                        showToast('حدث خطأ أثناء تصدير حزمة ZIP');
+                    }
+                });
+            }
+
+            // رسم الواجهة فوراً
+            renderFilterChips();
+            renderCatalog();
+            detectBundledAudio();
+        });
+    </script>
+</body>
+</html>
