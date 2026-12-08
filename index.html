@@ -34,22 +34,22 @@
         .wave-bar:nth-child(3) { animation-delay: 0.3s; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-emerald-50/40 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
     <!-- الشريط العلوي -->
-    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs">
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-emerald-100 dark:border-slate-800 shadow-xs">
         <div class="max-w-5xl mx-auto px-4 py-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex items-center gap-3">
                     <!-- أيقونة الكتاب (5 ضغطات متتالية تفتح استوديو المطور) -->
-                    <button id="secretStudioTrigger" type="button" title="موسوعة النباتات" class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 active:scale-95 transition select-none">
+                    <button id="secretStudioTrigger" type="button" title="موسوعة النباتات" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 active:scale-95 transition select-none">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                         </svg>
                     </button>
                     <div>
                         <h1 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">موسوعة نطق الأسماء العلمية للنباتات</h1>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">21 عائلة نباتية • 71 نباتاً بالصوت البشري</p>
+                        <p class="text-xs text-emerald-700/80 dark:text-emerald-400 font-semibold">21 عائلة نباتية • 74 نباتاً بالصوت البشري</p>
                     </div>
                 </div>
 
@@ -60,7 +60,7 @@
                         <span id="autoFetchAudioText">تحميل الصوتيات تلقائياً</span>
                     </button>
 
-                    <label id="publicZipUploadLabel" class="cursor-pointer px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold flex items-center gap-1.5 hover:bg-sky-100 transition">
+                    <label id="publicZipUploadLabel" class="hidden cursor-pointer px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold flex items-center gap-1.5 hover:bg-sky-100 transition">
                         <span>📦</span>
                         <span id="publicZipUploadText">رفع ملف الصوتيات</span>
                         <input id="publicZipBundleInput" type="file" accept=".zip" class="hidden">
@@ -80,8 +80,8 @@
                         1.0x
                     </button>
 
-                    <button id="volumeBoostBtn" type="button" title="تضخيم مستوى الصوت" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold hover:bg-emerald-100 transition latin-text">
-                        🔊 300%
+                    <button id="volumeBoostBtn" type="button" title="تبديل مستوى الصوت بين 100% و 300%" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold hover:bg-emerald-100 transition latin-text">
+                        🔊 100%
                     </button>
 
                     <button id="quizToggleBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold hover:bg-amber-100 transition">
@@ -97,8 +97,8 @@
 
             <!-- شريط البحث -->
             <div class="mt-3 relative">
-                <input id="searchInput" type="text" placeholder="ابحث بالاسم العربي، الاسم العلمي اللاتيني، أو اسم العائلة..." class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 text-sm outline-none transition">
-                <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input id="searchInput" type="text" placeholder="ابحث بالاسم العربي، الإنجليزي، الاسم العلمي اللاتيني، أو اسم العائلة..." class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-emerald-100 dark:border-slate-700 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 text-sm outline-none transition">
+                <svg class="w-4 h-4 text-emerald-600/70 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 <button id="clearSearchBtn" type="button" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold px-1.5 py-0.5 rounded-lg">✕</button>
             </div>
 
@@ -112,14 +112,14 @@
         <div id="catalogContainer" class="space-y-8"></div>
 
         <!-- حالة عدم وجود نتائج -->
-        <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+        <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-emerald-100 dark:border-slate-800">
             <p class="text-lg font-bold text-slate-700 dark:text-slate-300">لا توجد نتائج مطابقة لبحثك</p>
             <p class="text-xs text-slate-500 mt-1">جرب البحث بكلمة أخرى أو اختر "الكل" من شريط العائلات</p>
         </div>
     </main>
 
     <!-- التذييل -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <footer class="border-t border-emerald-100 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
         اضغط على أي بطاقة نبات أو عنوان عائلة لسماع النطق العلمي البشري مباشرة
     </footer>
 
@@ -166,66 +166,6 @@
                     <span>📋 نسخ كود HTML المدمج بالصوتيات (للصق المباشر في Google Sites)</span>
                 </button>
             </div>
-
-            <!-- إعداد رابط التحميل التلقائي للطلاب -->
-            <div class="mt-4 p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 space-y-2">
-                <label class="block text-xs font-bold text-sky-900 dark:text-sky-200">🔗 رابط ملف الصوتيات المباشر (ZIP) للتحميل التلقائي للطلاب:</label>
-                <div class="flex gap-2">
-                    <input id="remoteZipUrlInput" type="url" dir="ltr" placeholder="https://example.com/audio_bundle.zip" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-sky-300 dark:border-sky-700 text-xs latin-text outline-none">
-                    <button id="saveRemoteUrlBtn" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold whitespace-nowrap">حفظ واختبار الرابط</button>
-                </div>
-                <p class="text-[11px] text-sky-700 dark:text-sky-300">عند وضع رابط مباشر (مثل GitHub Releases)، سيقوم الموقع بجلب الصوتيات تلقائياً عند فتح الصفحة أو عند ضغط المستخدم على الزر.</p>
-            </div>
-
-            <!-- محرر التوقيت والموجة الصوتية -->
-            <div class="mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <label class="text-xs font-bold text-slate-700 dark:text-slate-300">اختر العائلة أو النبات للمراجعة:</label>
-                    <select id="studioClipSelect" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold outline-none"></select>
-                </div>
-
-                <!-- الموجة الصوتية -->
-                <div class="relative bg-slate-900 rounded-xl p-2 border border-slate-700">
-                    <div class="flex justify-between text-[10px] text-slate-400 latin-text mb-1">
-                        <span id="wfWindowStart">00:00.00</span>
-                        <span>اسحب بالماوس على الموجة لتحديد المقطع</span>
-                        <span id="wfWindowEnd">00:05.00</span>
-                    </div>
-                    <canvas id="waveformCanvas" class="w-full h-24 rounded-lg cursor-crosshair block"></canvas>
-                </div>
-
-                <!-- حقول البداية والنهاية -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <div class="text-[11px] font-bold text-slate-500 mb-1">وقت البداية (MM:SS.ms)</div>
-                        <div class="flex items-center gap-1">
-                            <button type="button" data-adjust="start:-0.05" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">-0.05</button>
-                            <input id="studioStartInput" type="text" class="w-full text-center text-xs font-bold latin-text bg-transparent border-b border-slate-300 dark:border-slate-600 py-1 outline-none" value="00:03.90">
-                            <button type="button" data-adjust="start:0.05" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">+0.05</button>
-                        </div>
-                    </div>
-
-                    <div class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <div class="text-[11px] font-bold text-slate-500 mb-1">وقت النهاية (MM:SS.ms)</div>
-                        <div class="flex items-center gap-1">
-                            <button type="button" data-adjust="end:-0.05" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">-0.05</button>
-                            <input id="studioEndInput" type="text" class="w-full text-center text-xs font-bold latin-text bg-transparent border-b border-slate-300 dark:border-slate-600 py-1 outline-none" value="00:05.65">
-                            <button type="button" data-adjust="end:0.05" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">+0.05</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- أزرار التنقل والتشغيل -->
-                <div class="flex items-center justify-between gap-2 pt-1">
-                    <button id="studioPrevBtn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">السابق</button>
-                    <button id="studioPlayClipBtn" type="button" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">▶ تشغيل المقطع الحالي</button>
-                    <button id="studioNextBtn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">التالي</button>
-                </div>
-
-                <div class="pt-1 text-left">
-                    <button id="copyTimestampsJsonBtn" type="button" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline">📋 نسخ التوقيتات كـ JSON</button>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -240,7 +180,7 @@
             }
         };
 
-        // قاعدة بيانات العائلات الـ 21 والنباتات الـ 71
+        // قاعدة بيانات العائلات الـ 21 والنباتات الـ 74
         const BOTANICAL_DATA = [
             {
                 id: 'fam-1',
@@ -585,61 +525,22 @@
         // الصوتيات المدمجة مباشرة داخل الصفحة (تُملأ تلقائياً عند التصدير)
         const EMBEDDED_AUDIO_DATA = {};
 
-        // رابط ملف الصوتيات المضغوط (ZIP) للتحميل التلقائي للطلاب
-        let DEFAULT_REMOTE_ZIP_URL = "";
-
         // النباتات الموجودة في ملف عروض مادة إنتاج المحاصيل الحقلية (مفعلة تلقائياً في المفضلة)
         const DEFAULT_FAVORITE_IDS = [
-            'p-5',  // الذرة الرفيعة
-            'p-2',  // الشعير
-            'p-6',  // قصب السكر
-            'p-4',  // الذرة الشامية
-            'p-3',  // الأرز
-            'p-1',  // القمح
-            'p-11', // الدنيبة
-            'p-8',  // أبو ركبة
-            'p-72', // الحلبة
-            'p-73', // العدس
-            'p-74', // الترمس
-            'p-60', // الحمص
-            'p-66', // الفول السوداني
-            'p-50', // السريس
-            'p-49', // الجعضيض
-            'p-65', // فول الصويا
-            'p-47', // العليق
-            'p-34', // الرجلة
-            'p-48', // حامول البرسيم
-            'p-41', // أم اللبن
-            'p-70', // الكتان
-            'p-23', // الحريق
-            'p-19', // السعد الطويل
-            'p-20', // السعد القصير
-            'p-21', // السمار الحلو
-            'p-39', // الملوخية الشيطاني
-            'p-40', // الخروع
-            'p-37', // الزربيح
-            'p-55', // عرف الديك
-            'p-38', // السلق
-            'p-58', // البرسيم المصري
-            'p-16', // هالوك الفول
-            'p-53', // عباد الشمس
-            'p-33', // الزغلنت
-            'p-59', // الفول البلدي
-            'p-71', // السمسم
-            'p-30', // الخبيزة
-            'p-18'  // عنب الديب
+            'p-5', 'p-2', 'p-6', 'p-4', 'p-3', 'p-1', 'p-11', 'p-8',
+            'p-72', 'p-73', 'p-74', 'p-60', 'p-66', 'p-50', 'p-49',
+            'p-65', 'p-47', 'p-34', 'p-48', 'p-41', 'p-70', 'p-23',
+            'p-19', 'p-20', 'p-21', 'p-39', 'p-40', 'p-37', 'p-55',
+            'p-38', 'p-58', 'p-16', 'p-53', 'p-33', 'p-59', 'p-71',
+            'p-30', 'p-18'
         ];
 
-        // استعادة التوقيتات والرابط والمفضلة المحفوظة
+        // استعادة التوقيتات والمفضلة المحفوظة
         let savedFavoritesList = [...DEFAULT_FAVORITE_IDS];
         try {
             const savedTs = safeStorage.get('botanical-custom-timestamps');
             if (savedTs) {
                 Object.assign(LECTURE_TIMESTAMPS, JSON.parse(savedTs));
-            }
-            const savedUrl = safeStorage.get('botanical-remote-zip-url');
-            if (savedUrl && !DEFAULT_REMOTE_ZIP_URL) {
-                DEFAULT_REMOTE_ZIP_URL = savedUrl;
             }
             const savedFavs = safeStorage.get('botanical-favorites');
             if (savedFavs) {
@@ -650,12 +551,12 @@
             }
         } catch (e) {}
 
-        // حالة التطبيق
+        // حالة التطبيق (الصوت الافتراضي 100% مع التبديل إلى 300% فقط)
         const state = {
             selectedFamily: 'all',
             searchQuery: '',
             speechRate: 1.0,
-            volumeBoost: 3.0,
+            volumeBoost: 1.0,
             quizMode: false,
             revealedIds: new Set(),
             favoriteIds: new Set(savedFavoritesList),
@@ -669,13 +570,56 @@
             gainNode: null,
             compressorNode: null,
             importedZipBlobs: {},
+            importedZipRawBlobs: {},
             bundledAudioBasePath: null,
-            studioSelectedId: 'p-1',
             studioSecretClicks: 0,
             studioClickTimer: null
         };
-// ... existing code ... -->
-        // تشغيل مقطع صوتي جاهز ومقصوص مسبقاً (p-1.wav / fam-1.wav) مع تضخيم الصوت الرقمي
+
+        // عناصر الواجهة الرئيسية
+        const catalogContainer = document.getElementById('catalogContainer');
+        const filterChipsContainer = document.getElementById('filterChipsContainer');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const emptyState = document.getElementById('emptyState');
+        const toastContainer = document.getElementById('toastContainer');
+
+        // عرض التنبيهات
+        function showToast(msg) {
+            if (!toastContainer) return;
+            const el = document.createElement('div');
+            el.className = 'bg-emerald-900 text-white dark:bg-slate-100 dark:text-slate-900 px-4 py-2.5 rounded-2xl text-xs font-bold shadow-lg transition-all duration-300';
+            el.textContent = msg;
+            toastContainer.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 2400);
+        }
+
+        // البحث عن عنصر (عائلة أو نبات) بواسطة المعرّف
+        function findItemById(id) {
+            for (const fam of BOTANICAL_DATA) {
+                if (fam.id === id) return fam;
+                const plant = fam.plants.find(p => p.id === id);
+                if (plant) return plant;
+            }
+            return null;
+        }
+
+        // تمييز البطاقة النشطة أثناء النطق
+        function setActiveCard(id) {
+            state.speakingId = id;
+            document.querySelectorAll('[data-speak-id]').forEach(el => {
+                const isMatch = el.getAttribute('data-speak-id') === id;
+                el.classList.toggle('ring-2', isMatch);
+                el.classList.toggle('ring-emerald-500', isMatch);
+                const wave = el.querySelector('.sound-wave');
+                if (wave) wave.classList.toggle('hidden', !isMatch);
+            });
+        }
+
+        // تشغيل مقطع صوتي مع التحكم في مستوى الصوت (100% أو 300%)
         function playDirectAudioUrl(url, id, onEndedCallback) {
             if (state.activeAudio) {
                 state.activeAudio.pause();
@@ -687,7 +631,6 @@
             state.activeAudio = audio;
             setActiveCard(id);
 
-            // ربط الصوت بمضخم Web Audio API لرفع الصوت حتى 3 أضعاف بوضوح تام
             try {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
                 if (AudioContextClass) {
@@ -723,49 +666,6 @@
             audio.play().catch(() => {
                 setActiveCard(null);
                 if (onEndedCallback) onEndedCallback();
-            });
-        }
-
-        // عناصر الواجهة الرئيسية
-        const catalogContainer = document.getElementById('catalogContainer');
-        const filterChipsContainer = document.getElementById('filterChipsContainer');
-        const searchInput = document.getElementById('searchInput');
-        const clearSearchBtn = document.getElementById('clearSearchBtn');
-        const emptyState = document.getElementById('emptyState');
-        const toastContainer = document.getElementById('toastContainer');
-
-        // عرض التنبيهات
-        function showToast(msg) {
-            if (!toastContainer) return;
-            const el = document.createElement('div');
-            el.className = 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-4 py-2.5 rounded-2xl text-xs font-bold shadow-lg transition-all duration-300';
-            el.textContent = msg;
-            toastContainer.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                setTimeout(() => el.remove(), 300);
-            }, 2400);
-        }
-
-        // البحث عن عنصر (عائلة أو نبات) بواسطة المعرّف
-        function findItemById(id) {
-            for (const fam of BOTANICAL_DATA) {
-                if (fam.id === id) return fam;
-                const plant = fam.plants.find(p => p.id === id);
-                if (plant) return plant;
-            }
-            return null;
-        }
-
-        // تمييز البطاقة النشطة أثناء النطق
-        function setActiveCard(id) {
-            state.speakingId = id;
-            document.querySelectorAll('[data-speak-id]').forEach(el => {
-                const isMatch = el.getAttribute('data-speak-id') === id;
-                el.classList.toggle('ring-2', isMatch);
-                el.classList.toggle('ring-emerald-500', isMatch);
-                const wave = el.querySelector('.sound-wave');
-                if (wave) wave.classList.toggle('hidden', !isMatch);
             });
         }
 
@@ -833,7 +733,6 @@
                 if (onEnded) onEnded();
                 return;
             }
-
             if (EMBEDDED_AUDIO_DATA[id]) {
                 playDirectAudioUrl(EMBEDDED_AUDIO_DATA[id], id, onEnded);
                 return;
@@ -883,7 +782,7 @@
                     ? (isFavChip ? 'bg-amber-500 text-white shadow-xs' : 'bg-emerald-600 text-white shadow-xs')
                     : (isFavChip
                         ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700');
+                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-emerald-100 dark:border-slate-700 hover:bg-emerald-50');
                 return `
                     <button type="button" data-filter-id="${chip.id}" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${activeClass}">
                         ${chip.label}
@@ -900,7 +799,7 @@
             });
         }
 
-        // رسم البطاقات والعائلات
+        // رسم البطاقات والعائلات (بالتصميم الزمردي المتدرج المطابق للصورة)
         function renderCatalog() {
             if (!catalogContainer) return;
             const q = state.searchQuery.trim().toLowerCase();
@@ -943,11 +842,11 @@
 
                     return `
                         <div data-speak-id="${plant.id}" data-speak-text="${plant.scientific}" role="button" tabindex="0"
-                            class="plant-card group relative bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-2xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-2.5">
+                            class="plant-card group relative bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-100/90 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-2xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-2.5">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
                                     <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">${plant.arabic}</h3>
-                                    ${plant.english ? `<p class="latin-text text-xs font-semibold text-sky-700 dark:text-sky-400 mt-0.5">${plant.english}</p>` : ''}
+                                    ${plant.english ? `<p class="latin-text text-xs font-semibold text-teal-700 dark:text-teal-400 mt-0.5">${plant.english}</p>` : ''}
                                 </div>
 
                                 <div class="flex items-center gap-1.5 shrink-0">
@@ -957,12 +856,6 @@
                                         <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
                                         <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
                                     </div>
-
-                                    <!-- أيقونة الصوت أو بدون نطق -->
-                                    ${hasNoAudio
-                                        ? `<span title="بدون نطق صوتي" class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-bold">بدون نطق</span>`
-                                        : `<span class="w-7 h-7 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs group-hover:bg-emerald-600 group-hover:text-white transition">🔊</span>`
-                                    }
 
                                     <!-- زر المفضلة ⭐ -->
                                     <button type="button" data-fav-id="${plant.id}" title="${isFav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}"
@@ -974,7 +867,7 @@
                                 </div>
                             </div>
 
-                            <div class="pt-1 border-t border-slate-100 dark:border-slate-800/80">
+                            <div class="pt-1.5 border-t border-emerald-50 dark:border-slate-800/80">
                                 ${isHiddenInQuiz ? `
                                     <button type="button" data-reveal-id="${plant.id}" class="reveal-btn w-full py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 transition">
                                         👁️ إظهار الاسم العلمي
@@ -984,6 +877,14 @@
                                     ${plant.phonetic ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${plant.phonetic}</p>` : ''}
                                 `}
                             </div>
+
+                            <div class="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800/60">
+                                <span class="text-[10px] font-semibold text-slate-400">${hasNoAudio ? 'مرجع علمي' : 'نطق بشري'}</span>
+                                ${hasNoAudio
+                                    ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-[11px] font-bold">بدون نطق</span>`
+                                    : `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 group-hover:bg-emerald-600 group-hover:text-white text-[11px] font-bold flex items-center gap-1 transition"><span>🔊</span><span>استماع</span></span>`
+                                }
+                            </div>
                         </div>
                     `;
                 }).join('');
@@ -991,21 +892,21 @@
                 return `
                     <section class="space-y-3">
                         <div data-speak-id="${fam.id}" data-speak-text="${fam.scientificFamily}" role="button" tabindex="0"
-                            class="family-header flex items-center justify-between gap-3 bg-white dark:bg-slate-900 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-400 cursor-pointer shadow-2xs transition">
+                            class="family-header flex items-center justify-between gap-3 bg-gradient-to-l from-emerald-600 to-teal-600 text-white px-4 py-3.5 rounded-2xl shadow-sm hover:shadow-md hover:from-emerald-700 hover:to-teal-700 cursor-pointer transition">
                             <div>
                                 <div class="flex items-center gap-2">
-                                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${fam.arabicFamily}</h2>
-                                    <span class="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">${fam.plants.length}</span>
+                                    <h2 class="text-base sm:text-lg font-extrabold text-white">${fam.arabicFamily}</h2>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold">${fam.plants.length}</span>
                                 </div>
-                                <p class="latin-text text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">${fam.scientificFamily}</p>
+                                <p class="latin-text text-xs sm:text-sm font-semibold text-emerald-50 mt-0.5">${fam.scientificFamily}</p>
                             </div>
                             <div class="flex items-center gap-2">
                                 <div class="sound-wave hidden flex items-end gap-0.5 h-4 px-1">
-                                    <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
-                                    <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
-                                    <span class="wave-bar w-0.5 h-full bg-emerald-500 rounded-full"></span>
+                                    <span class="wave-bar w-0.5 h-full bg-white rounded-full"></span>
+                                    <span class="wave-bar w-0.5 h-full bg-white rounded-full"></span>
+                                    <span class="wave-bar w-0.5 h-full bg-white rounded-full"></span>
                                 </div>
-                                <span class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm">🔊</span>
+                                <span class="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center text-sm backdrop-blur-xs">🔊</span>
                             </div>
                         </div>
 
@@ -1097,7 +998,7 @@
             playNextInQueue();
         }
 
-        // اكتشاف مجلد الصوتيات المرفق تلقائياً (إن وجد بجوار الملف أو داخل audio/)
+        // اكتشاف مجلد الصوتيات المرفق تلقائياً
         async function detectBundledAudio() {
             for (const base of ['./', 'audio/']) {
                 try {
@@ -1112,7 +1013,6 @@
 
         // تهيئة التطبيق عند التحميل
         document.addEventListener('DOMContentLoaded', () => {
-            // استعادة الوضع الليلي
             if (safeStorage.get('botanical-theme') === 'dark') {
                 document.documentElement.classList.add('dark');
             }
@@ -1156,17 +1056,17 @@
                 });
             }
 
-            // تضخيم مستوى الصوت (300% / 400% / 100%)
+            // تبديل مستوى الصوت بين 100% (افتراضي) و 300% فقط
             const volumeBoostBtn = document.getElementById('volumeBoostBtn');
             if (volumeBoostBtn) {
-                const boosts = [3.0, 4.0, 1.0];
-                let boostIdx = 0;
                 volumeBoostBtn.addEventListener('click', () => {
-                    boostIdx = (boostIdx + 1) % boosts.length;
-                    state.volumeBoost = boosts[boostIdx];
+                    state.volumeBoost = state.volumeBoost === 1.0 ? 3.0 : 1.0;
                     if (state.gainNode) state.gainNode.gain.value = state.volumeBoost;
-                    volumeBoostBtn.textContent = `🔊 ${Math.round(state.volumeBoost * 100)}%`;
-                    showToast(`مستوى تضخيم الصوت: ${Math.round(state.volumeBoost * 100)}%`);
+                    const pct = Math.round(state.volumeBoost * 100);
+                    volumeBoostBtn.textContent = `🔊 ${pct}%`;
+                    volumeBoostBtn.classList.toggle('bg-emerald-600', state.volumeBoost === 3.0);
+                    volumeBoostBtn.classList.toggle('text-white', state.volumeBoost === 3.0);
+                    showToast(`مستوى الصوت: ${pct}%`);
                 });
             }
 
@@ -1183,7 +1083,7 @@
                 });
             }
 
-            // تبديل المظهر (ليلي / نهاري)
+            // تبديل المظهر
             const themeToggleBtn = document.getElementById('themeToggleBtn');
             if (themeToggleBtn) {
                 themeToggleBtn.addEventListener('click', () => {
@@ -1211,7 +1111,7 @@
                 closeDevStudioBtn.addEventListener('click', () => devStudioModal.classList.add('hidden'));
             }
 
-            // استيراد حزمة الصوتيات ZIP من الزر العلوي أو الاستوديو
+            // استيراد حزمة الصوتيات ZIP
             async function handleZipUpload(file) {
                 if (!file || typeof JSZip === 'undefined') return;
                 try {
@@ -1224,7 +1124,6 @@
                             const id = match[1];
                             const blob = await entry.async('blob');
                             state.importedZipBlobs[id] = URL.createObjectURL(blob);
-                            state.importedZipRawBlobs = state.importedZipRawBlobs || {};
                             state.importedZipRawBlobs[id] = { blob, ext: match[2].toLowerCase() };
                             count++;
                         }
@@ -1239,16 +1138,12 @@
                 }
             }
 
-            const publicZipBundleInput = document.getElementById('publicZipBundleInput');
-            if (publicZipBundleInput) {
-                publicZipBundleInput.addEventListener('change', (e) => handleZipUpload(e.target.files[0]));
-            }
             const studioZipBundleInput = document.getElementById('studioZipBundleInput');
             if (studioZipBundleInput) {
                 studioZipBundleInput.addEventListener('change', (e) => handleZipUpload(e.target.files[0]));
             }
 
-            // استيراد ملف التسجيل الصوتي الأصلي (M4A/MP3/WAV) وتقطيعه
+            // استيراد التسجيل الصوتي الأصلي
             const studioMasterFileInput = document.getElementById('studioMasterFileInput');
             if (studioMasterFileInput) {
                 studioMasterFileInput.addEventListener('change', async (e) => {
@@ -1269,7 +1164,7 @@
                 });
             }
 
-            // تحويل AudioBuffer إلى Blob بصيغة WAV
+            // تحويل AudioBuffer إلى WAV Blob
             function audioBufferToWavBlob(buffer, startSec, endSec) {
                 const sampleRate = buffer.sampleRate;
                 const startSample = Math.max(0, Math.floor(startSec * sampleRate));
@@ -1304,7 +1199,6 @@
                 return new Blob([wavBuffer], { type: 'audio/wav' });
             }
 
-            // تحويل Blob إلى Data URL (Base64)
             function blobToDataUrl(blob) {
                 return new Promise((resolve, reject) => {
                     const reader = new FileReader();
@@ -1314,10 +1208,9 @@
                 });
             }
 
-            // تجميع خريطة الصوتيات المتاحة حالياً بصيغة Base64
             async function collectEmbeddedAudioMap() {
                 const map = { ...EMBEDDED_AUDIO_DATA };
-                if (state.importedZipRawBlobs) {
+                if (state.importedZipRawBlobs && Object.keys(state.importedZipRawBlobs).length > 0) {
                     for (const [id, entry] of Object.entries(state.importedZipRawBlobs)) {
                         map[id] = await blobToDataUrl(entry.blob);
                     }
@@ -1341,12 +1234,9 @@
                 return map;
             }
 
-            // بناء كود HTML الكامل المدمج بالصوتيات والتوقيتات
             async function buildStandaloneHtmlString() {
                 const audioMap = await collectEmbeddedAudioMap();
                 let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-
-                // إغلاق نافذة المطور في النسخة المصدرة وتنظيف العناصر المرسومة ديناميكياً
                 html = html.replace(
                     /(<div id="devStudioModal"[^>]*class=")[^"]*(")/,
                     '$1hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto$2'
@@ -1354,20 +1244,13 @@
                 html = html.replace(/<div id="filterChipsContainer"[^>]*>[\s\S]*?<\/div>/, '<div id="filterChipsContainer" class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>');
                 html = html.replace(/<div id="catalogContainer"[^>]*>[\s\S]*?<\/div>\s*(?=<!-- حالة عدم وجود نتائج -->)/, '<div id="catalogContainer" class="space-y-8"></div>\n\n        ');
                 html = html.replace(/<div id="toastContainer"[^>]*>[\s\S]*?<\/div>/, '<div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>');
-
-                // حقن الصوتيات المدمجة والتوقيتات المحدثة
                 html = html.replace(
                     /const EMBEDDED_AUDIO_DATA = \{[\s\S]*?\};/,
                     `const EMBEDDED_AUDIO_DATA = ${JSON.stringify(audioMap)};`
                 );
-                html = html.replace(
-                    /const LECTURE_TIMESTAMPS = \{[\s\S]*?\};/,
-                    `const LECTURE_TIMESTAMPS = ${JSON.stringify(LECTURE_TIMESTAMPS, null, 4)};`
-                );
                 return { html, audioCount: Object.keys(audioMap).length };
             }
 
-            // تنفيذ تنزيل ملف HTML
             async function triggerHtmlDownload() {
                 try {
                     showToast('جاري تجهيز ملف HTML الكامل...');
@@ -1381,24 +1264,14 @@
                     a.click();
                     a.remove();
                     setTimeout(() => URL.revokeObjectURL(url), 2000);
-                    showToast(audioCount > 0
-                        ? `تم تصدير index.html مدمجاً بـ ${audioCount} مقطع صوتي!`
-                        : 'تم تصدير ملف index.html بنجاح!');
+                    showToast(audioCount > 0 ? `تم تصدير index.html مدمجاً بـ ${audioCount} مقطع صوتي!` : 'تم تصدير ملف index.html بنجاح!');
                 } catch (err) {
                     showToast('حدث خطأ أثناء تصدير ملف HTML');
                 }
             }
 
-            // ربط أزرار التصدير والنسخ
             const exportSingleHtmlBtn = document.getElementById('exportSingleHtmlBtn');
-            if (exportSingleHtmlBtn) {
-                exportSingleHtmlBtn.addEventListener('click', triggerHtmlDownload);
-            }
-
-            const publicDownloadOfflineBtn = document.getElementById('publicDownloadOfflineBtn');
-            if (publicDownloadOfflineBtn) {
-                publicDownloadOfflineBtn.addEventListener('click', triggerHtmlDownload);
-            }
+            if (exportSingleHtmlBtn) exportSingleHtmlBtn.addEventListener('click', triggerHtmlDownload);
 
             const copySingleHtmlBtn = document.getElementById('copySingleHtmlBtn');
             if (copySingleHtmlBtn) {
@@ -1417,16 +1290,13 @@
             const exportWebBundleBtn = document.getElementById('exportWebBundleBtn');
             if (exportWebBundleBtn) {
                 exportWebBundleBtn.addEventListener('click', async () => {
-                    if (typeof JSZip === 'undefined') {
-                        showToast('مكتبة الضغط غير متوفرة');
-                        return;
-                    }
+                    if (typeof JSZip === 'undefined') return;
                     try {
                         showToast('جاري ضغط حزمة الموقع والصوتيات...');
                         const zip = new JSZip();
                         const { html } = await buildStandaloneHtmlString();
                         zip.file('index.html', html);
-                        if (state.importedZipRawBlobs) {
+                        if (state.importedZipRawBlobs && Object.keys(state.importedZipRawBlobs).length > 0) {
                             for (const [id, entry] of Object.entries(state.importedZipRawBlobs)) {
                                 zip.file(`${id}.${entry.ext || 'wav'}`, entry.blob);
                             }
